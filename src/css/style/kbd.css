@@ -1,0 +1,33 @@
+/*
+ * Keyboard key values: the skin of components/kbd.css.
+ *
+ * Sizes come from the spacing and font scales, the keycap reads the surface,
+ * border and radius tokens, and the mono stack marks keyboard input.
+ */
+@layer it.tokens {
+  :where(.it-theme) {
+    --it-kbd-font-family: var(--it-font-mono);
+    --it-kbd-font-size: var(--it-kbd-md-font-size);
+    --it-kbd-font-weight: var(--it-font-weight-medium);
+    --it-kbd-line-height: 1;
+    --it-kbd-padding-block: calc(var(--it-space-1) / 2);
+    --it-kbd-padding-inline: var(--it-kbd-md-padding-inline);
+    --it-kbd-min-width: var(--it-kbd-md-min-width);
+    --it-kbd-radius: var(--it-radius);
+    --it-kbd-bg: var(--it-surface);
+    --it-kbd-fg: var(--it-surface-fg);
+    --it-kbd-border-width: var(--it-border-width);
+    --it-kbd-border-bottom-width: calc(var(--it-border-width) * 2);
+    --it-kbd-border: var(--it-border);
+
+    --it-kbd-sm-font-size: var(--it-font-size-1);
+    --it-kbd-md-font-size: var(--it-font-size-2);
+    --it-kbd-lg-font-size: var(--it-font-size-3);
+    --it-kbd-sm-padding-inline: var(--it-space-1);
+    --it-kbd-md-padding-inline: var(--it-space-2);
+    --it-kbd-lg-padding-inline: calc(var(--it-space-2) + var(--it-space-1));
+    --it-kbd-sm-min-width: var(--it-space-5);
+    --it-kbd-md-min-width: var(--it-space-6);
+    --it-kbd-lg-min-width: calc(var(--it-space-6) + var(--it-space-2));
+  }
+}
