@@ -1,0 +1,97 @@
+/*
+ * Dots contract: a decorative loading indicator made of pulsing dots drawn
+ * from --it-dots-* knobs bound in style/dots.css. The wrapper sets role=status
+ * and an accessible label when one is provided; without a label it stays
+ * hidden from assistive technology.
+ */
+@layer it.base {
+  :where(.it-theme) :where(.it-dots) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--it-dots-gap);
+    vertical-align: middle;
+  }
+
+  :where(.it-theme) :where(.it-dots-dot) {
+    display: block;
+    flex: none;
+    inline-size: var(--it-dots-dot-size);
+    block-size: var(--it-dots-dot-size);
+    border-radius: var(--it-dots-radius);
+    background-color: var(--it-dots-color);
+    opacity: var(--it-dots-max-opacity);
+    scale: var(--it-dots-max-scale);
+    animation: it-dots-pulse var(--it-dots-duration) var(--it-dots-easing) infinite;
+    animation-delay: calc(var(--it-dots-step, 0) * var(--it-dots-stagger) * -1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(.it-theme) :where(.it-dots-dot) {
+      animation: none;
+    }
+  }
+}
+
+@keyframes it-dots-pulse {
+  0%,
+  80%,
+  100% {
+    opacity: var(--it-dots-min-opacity);
+    scale: var(--it-dots-min-scale);
+  }
+
+  40% {
+    opacity: var(--it-dots-max-opacity);
+    scale: var(--it-dots-max-scale);
+  }
+}
+
+@layer it.variants {
+  .it-dots-fade {
+    --it-dots-min-opacity: var(--it-dots-fade-opacity);
+  }
+
+  .it-dots-circle {
+    --it-dots-radius: var(--it-dots-circle-radius);
+  }
+
+  .it-dots-square {
+    --it-dots-radius: var(--it-dots-square-radius);
+  }
+
+  .it-dots-sm {
+    --it-dots-dot-size: var(--it-dots-sm-dot-size);
+  }
+
+  .it-dots-md {
+    --it-dots-dot-size: var(--it-dots-md-dot-size);
+  }
+
+  .it-dots-lg {
+    --it-dots-dot-size: var(--it-dots-lg-dot-size);
+  }
+
+  .it-dots-accent {
+    --it-dots-color: var(--it-dots-accent-color);
+  }
+
+  .it-dots-neutral {
+    --it-dots-color: var(--it-dots-neutral-color);
+  }
+
+  .it-dots-success {
+    --it-dots-color: var(--it-dots-success-color);
+  }
+
+  .it-dots-warning {
+    --it-dots-color: var(--it-dots-warning-color);
+  }
+
+  .it-dots-danger {
+    --it-dots-color: var(--it-dots-danger-color);
+  }
+
+  .it-dots-current {
+    --it-dots-color: var(--it-dots-current-color);
+  }
+}

@@ -1,0 +1,44 @@
+/*
+ * Keyboard key contract: styles native <kbd> and the it-kbd class as a keycap
+ * drawn from --it-kbd-* knobs bound in style/kbd.css.
+ */
+@layer it.base {
+  :where(.it-theme) :where(kbd, .it-kbd) {
+    display: inline-block;
+    min-inline-size: var(--it-kbd-min-width);
+    padding: var(--it-kbd-padding-block) var(--it-kbd-padding-inline);
+    border: var(--it-kbd-border-width) solid var(--it-kbd-border);
+    border-block-end-width: var(--it-kbd-border-bottom-width);
+    border-radius: var(--it-kbd-radius);
+    background-color: var(--it-kbd-bg);
+    color: var(--it-kbd-fg);
+    font-family: var(--it-kbd-font-family);
+    font-size: var(--it-kbd-font-size);
+    font-weight: var(--it-kbd-font-weight);
+    font-style: normal;
+    line-height: var(--it-kbd-line-height);
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+}
+
+@layer it.variants {
+  .it-kbd-sm {
+    --it-kbd-font-size: var(--it-kbd-sm-font-size);
+    --it-kbd-padding-inline: var(--it-kbd-sm-padding-inline);
+    --it-kbd-min-width: var(--it-kbd-sm-min-width);
+  }
+
+  .it-kbd-md {
+    --it-kbd-font-size: var(--it-kbd-md-font-size);
+    --it-kbd-padding-inline: var(--it-kbd-md-padding-inline);
+    --it-kbd-min-width: var(--it-kbd-md-min-width);
+  }
+
+  .it-kbd-lg {
+    --it-kbd-font-size: var(--it-kbd-lg-font-size);
+    --it-kbd-padding-inline: var(--it-kbd-lg-padding-inline);
+    --it-kbd-min-width: var(--it-kbd-lg-min-width);
+  }
+}

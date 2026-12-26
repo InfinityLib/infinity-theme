@@ -1,0 +1,39 @@
+/*
+ * File input contract: extends the input family of input.css.
+ *
+ * The field box keeps the shared --it-input-* knobs. The native picker
+ * button (::file-selector-button) drops its own frame and background so only
+ * a divider remains, using the same border as the field. Its text and the
+ * selected file name stay the browser's native content.
+ */
+@layer it.base {
+  :where(.it-theme) :where(input[type='file'], .it-file-input) {
+    cursor: pointer;
+  }
+
+  :where(.it-theme) :where(input[type='file'], .it-file-input)::file-selector-button {
+    display: inline-flex;
+    align-items: center;
+    block-size: calc(var(--it-input-height) - 2 * var(--it-input-border-width));
+    margin-inline-end: var(--it-input-padding);
+    padding-block: 0;
+    padding-inline: 0 var(--it-input-padding);
+    border: 0;
+    border-inline-end: var(--it-input-border-width) solid var(--it-input-border);
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  :where(.it-theme) :where(input[type='file'], .it-file-input):disabled {
+    cursor: not-allowed;
+  }
+
+  :where(.it-theme)
+    :where(input[type='file'], .it-file-input):disabled::file-selector-button {
+    border-inline-end-color: var(--it-input-disabled-border);
+    cursor: not-allowed;
+  }
+}

@@ -4,13 +4,13 @@
  */
 @layer it.base {
   :where(.it-theme) :where(a) {
-    color: var(--it-fg);
+    color: var(--it-link-color);
     text-decoration: underline;
-    text-underline-offset: 0.15em;
+    text-underline-offset: var(--it-link-underline-offset);
   }
 
   :where(.it-theme) :where(a:hover) {
-    text-decoration-color: var(--it-accent);
-    text-decoration-thickness: 2px;
+    text-decoration-color: var(--it-link-underline-color);
+    text-decoration-thickness: var(--it-link-underline-thickness);
   }
 }

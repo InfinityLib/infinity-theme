@@ -1,0 +1,113 @@
+/*
+ * Progress contract: styles the native <progress> element.
+ *
+ * Structure and variant classes only: every design value is a
+ * --it-progress-* knob bound in style/progress.css.
+ */
+@layer it.base {
+  :where(.it-theme) :where(progress, .it-progress) {
+    position: relative;
+    appearance: none;
+    inline-size: 100%;
+    block-size: var(--it-progress-height);
+    border: 0;
+    border-radius: var(--it-progress-radius);
+    background-color: var(--it-progress-track);
+    overflow: hidden;
+  }
+
+  :where(.it-theme) :where(progress, .it-progress)::-webkit-progress-bar {
+    background-color: var(--it-progress-bar-bg);
+  }
+
+  :where(.it-theme) :where(progress, .it-progress)::-webkit-progress-value {
+    border-radius: inherit;
+    background-color: var(--it-progress-color);
+  }
+
+  :where(.it-theme) :where(progress, .it-progress)::-moz-progress-bar {
+    border-radius: inherit;
+    background-color: var(--it-progress-color);
+  }
+
+  /* Indeterminate: a fixed-size segment crosses the track from the inline end
+   * to the inline start, which reads right to left in a left-to-right page.
+   * Blink and WebKit draw the segment through ::before; Firefox animates
+   * ::-moz-progress-bar. */
+  :where(.it-theme)
+    :where(progress:indeterminate, .it-progress:indeterminate)::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 100%;
+    inline-size: var(--it-progress-indeterminate-width);
+    border-radius: inherit;
+    background-color: var(--it-progress-color);
+    animation: it-progress-indeterminate var(--it-progress-indeterminate-duration)
+      var(--it-progress-indeterminate-easing) infinite;
+  }
+
+  :where(.it-theme)
+    :where(progress:indeterminate, .it-progress:indeterminate)::-moz-progress-bar {
+    width: var(--it-progress-indeterminate-width);
+    margin-inline-start: 100%;
+    animation: it-progress-indeterminate-bar var(--it-progress-indeterminate-duration)
+      var(--it-progress-indeterminate-easing) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(.it-theme)
+      :where(progress:indeterminate, .it-progress:indeterminate)::before {
+      inset-inline-start: 0;
+      animation: none;
+    }
+
+    :where(.it-theme)
+      :where(progress:indeterminate, .it-progress:indeterminate)::-moz-progress-bar {
+      margin-inline-start: 0;
+      animation: none;
+    }
+  }
+}
+
+@keyframes it-progress-indeterminate {
+  from {
+    inset-inline-start: 100%;
+  }
+
+  to {
+    inset-inline-start: calc(-1 * var(--it-progress-indeterminate-width));
+  }
+}
+
+@keyframes it-progress-indeterminate-bar {
+  from {
+    margin-inline-start: 100%;
+  }
+
+  to {
+    margin-inline-start: calc(-1 * var(--it-progress-indeterminate-width));
+  }
+}
+
+@layer it.variants {
+  .it-progress-accent {
+    --it-progress-color: var(--it-progress-accent-color);
+  }
+
+  .it-progress-success {
+    --it-progress-color: var(--it-progress-success-color);
+  }
+
+  .it-progress-warning {
+    --it-progress-color: var(--it-progress-warning-color);
+  }
+
+  .it-progress-danger {
+    --it-progress-color: var(--it-progress-danger-color);
+  }
+
+  .it-progress-neutral {
+    --it-progress-color: var(--it-progress-neutral-color);
+  }
+}

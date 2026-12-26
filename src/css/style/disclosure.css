@@ -1,0 +1,37 @@
+/*
+ * Disclosure values: the skin of components/disclosure.css.
+ *
+ * Every knob is bound to the spacing scale, semantic tokens or a value derived
+ * from them, so a rebind of --it-radius, the accent or the surface tokens
+ * reaches the disclosure without touching its contract.
+ */
+@layer it.tokens {
+  :where(.it-theme) {
+    --it-disclosure-gap: var(--it-space-3);
+    --it-disclosure-padding-block: var(--it-space-3);
+    --it-disclosure-padding-inline: var(--it-space-4);
+    --it-disclosure-content-gap: var(--it-space-3);
+    --it-disclosure-radius: var(--it-radius);
+    --it-disclosure-bg: var(--it-surface);
+    --it-disclosure-fg: var(--it-surface-fg);
+    --it-disclosure-border-width: var(--it-border-width);
+    --it-disclosure-border: var(--it-border);
+    --it-disclosure-font-size: var(--it-font-size-3);
+    --it-disclosure-font-weight: var(--it-font-weight-medium);
+    --it-disclosure-summary-radius: max(
+      0px,
+      calc(var(--it-disclosure-radius) - var(--it-disclosure-border-width))
+    );
+    --it-disclosure-summary-hover-bg: color-mix(in oklab, var(--it-fg) 6%, transparent);
+    --it-disclosure-icon-size: var(--it-space-4);
+    --it-disclosure-chevron-size: var(--it-space-2);
+    --it-disclosure-icon-stroke: calc(var(--it-border-width) * 2);
+    --it-disclosure-icon-color: var(--it-muted);
+    --it-disclosure-icon-open: var(--it-fg);
+    --it-disclosure-duration: var(--it-duration);
+    --it-disclosure-easing: var(--it-easing-standard);
+    --it-disclosure-focus-width: var(--it-focus-width);
+    --it-disclosure-focus-ring: var(--it-focus-ring);
+    --it-disclosure-focus-offset: var(--it-focus-offset);
+  }
+}

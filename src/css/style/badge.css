@@ -1,0 +1,84 @@
+/*
+ * Badge values: the skin of components/badge.css.
+ *
+ * A rebrand edits this file only; the contract consumes each knob below and
+ * never holds a colour, a size or a spacing value.
+ */
+@layer it.tokens {
+  :where(.it-theme) {
+    --it-badge-gap: var(--it-space-1);
+    --it-badge-padding: var(--it-space-2);
+    --it-badge-radius: var(--it-radius);
+    --it-badge-font-size: var(--it-font-size-2);
+    --it-badge-line-height: var(--it-line-height-normal);
+    --it-badge-border-width: var(--it-border-width);
+
+    --it-badge-bg: var(--it-surface);
+    --it-badge-fg: var(--it-surface-fg);
+    --it-badge-border: var(--it-border);
+    --it-badge-outline-bg: transparent;
+    --it-badge-outline-fg: var(--it-fg);
+    --it-badge-soft-tint: var(--it-fg);
+    --it-badge-soft-ink: var(--it-fg);
+    --it-badge-soft-mix: 16%;
+    --it-badge-soft-border: transparent;
+
+    --it-badge-remove-bg: transparent;
+    --it-badge-remove-disabled-opacity: 0.5;
+    --it-badge-focus-width: var(--it-focus-width);
+    --it-badge-focus-ring: var(--it-focus-ring);
+    --it-badge-focus-offset: var(--it-focus-offset);
+
+    --it-badge-sm-padding: var(--it-space-1);
+    --it-badge-sm-font-size: var(--it-font-size-1);
+
+    --it-badge-neutral-bg: var(--it-surface);
+    --it-badge-neutral-fg: var(--it-surface-fg);
+    --it-badge-neutral-border: var(--it-border);
+    --it-badge-neutral-outline-fg: var(--it-fg);
+    --it-badge-neutral-soft-tint: var(--it-fg);
+    --it-badge-neutral-soft-ink: var(--it-fg);
+
+    --it-badge-primary-bg: var(--it-accent);
+    --it-badge-primary-fg: var(--it-accent-fg);
+    --it-badge-primary-border: var(--it-accent);
+    --it-badge-primary-outline-fg: color-mix(in oklab, var(--it-accent) 50%, var(--it-fg));
+    --it-badge-primary-soft-tint: var(--it-accent);
+    --it-badge-primary-soft-ink: color-mix(in oklab, var(--it-accent) 50%, var(--it-fg));
+
+    --it-badge-success-bg: var(--it-success);
+    --it-badge-success-fg: var(--it-success-fg);
+    --it-badge-success-border: var(--it-success);
+    --it-badge-success-outline-fg: color-mix(in oklab, var(--it-success) 55%, var(--it-fg));
+    --it-badge-success-soft-tint: var(--it-success);
+    --it-badge-success-soft-ink: color-mix(in oklab, var(--it-success) 55%, var(--it-fg));
+
+    --it-badge-warning-bg: var(--it-warning);
+    --it-badge-warning-fg: var(--it-warning-fg);
+    --it-badge-warning-border: var(--it-warning);
+    --it-badge-warning-outline-fg: color-mix(in oklab, var(--it-warning) 45%, var(--it-fg));
+    --it-badge-warning-soft-tint: var(--it-warning);
+    --it-badge-warning-soft-ink: color-mix(in oklab, var(--it-warning) 45%, var(--it-fg));
+
+    --it-badge-danger-bg: var(--it-danger);
+    --it-badge-danger-fg: var(--it-danger-fg);
+    --it-badge-danger-border: var(--it-danger);
+    --it-badge-danger-outline-fg: color-mix(in oklab, var(--it-danger) 65%, var(--it-fg));
+    --it-badge-danger-soft-tint: var(--it-danger);
+    --it-badge-danger-soft-ink: color-mix(in oklab, var(--it-danger) 65%, var(--it-fg));
+
+    --it-badge-info-bg: var(--it-info);
+    --it-badge-info-fg: var(--it-info-fg);
+    --it-badge-info-border: var(--it-info);
+    --it-badge-info-outline-fg: color-mix(in oklab, var(--it-info) 55%, var(--it-fg));
+    --it-badge-info-soft-tint: var(--it-info);
+    --it-badge-info-soft-ink: color-mix(in oklab, var(--it-info) 55%, var(--it-fg));
+
+    --it-badge-ghost-bg: transparent;
+    --it-badge-ghost-fg: var(--it-muted);
+    --it-badge-ghost-border: transparent;
+    --it-badge-ghost-outline-fg: var(--it-muted);
+    --it-badge-ghost-soft-tint: var(--it-muted);
+    --it-badge-ghost-soft-ink: var(--it-fg);
+  }
+}

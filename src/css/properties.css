@@ -39,7 +39,7 @@
 @property --it-accent {
   syntax: '<color>';
   inherits: true;
-  initial-value: #ffdf00;
+  initial-value: oklch(55% 0.16 255);
 }
 
 @property --it-accent-fg {
@@ -57,7 +57,7 @@
 @property --it-focus-ring {
   syntax: '<color>';
   inherits: true;
-  initial-value: #ffdf00;
+  initial-value: oklch(55% 0.16 255);
 }
 
 @property --it-radius {

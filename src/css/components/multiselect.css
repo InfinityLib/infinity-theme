@@ -1,0 +1,219 @@
+/*
+ * Multi-select contract.
+ *
+ * The control is a box using the input family classes with removable tags and
+ * a toggle button; the popup uses the shared listbox contract. Values are
+ * owned by style/multiselect.css.
+ */
+@layer it.base {
+  :where(.it-theme) :where(.it-multiselect) {
+    position: relative;
+  }
+
+  :where(.it-theme) :where(.it-multiselect-box) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--it-multiselect-gap);
+    height: auto;
+    min-height: var(--it-input-height);
+    padding-block: var(--it-multiselect-padding-block);
+    cursor: text;
+  }
+
+  :where(.it-theme) :where(.it-multiselect-box):focus-within {
+    outline: var(--it-multiselect-focus-width) solid var(--it-multiselect-focus-ring);
+    outline-offset: var(--it-multiselect-focus-offset);
+  }
+
+  :where(.it-theme) :where(.it-multiselect-open) :where(.it-multiselect-box) {
+    border-color: var(--it-input-primary-border);
+  }
+
+  :where(.it-theme) :where(.it-multiselect-disabled) :where(.it-multiselect-box) {
+    border-color: var(--it-multiselect-disabled-border);
+    background-color: var(--it-multiselect-disabled-bg);
+    color: var(--it-multiselect-disabled-fg);
+    cursor: not-allowed;
+  }
+
+  :where(.it-theme) :where(.it-multiselect-tags) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--it-multiselect-tag-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  :where(.it-theme) :where(.it-multiselect-tag) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--it-multiselect-tag-gap);
+    padding: var(--it-multiselect-tag-padding-block) var(--it-multiselect-tag-padding-inline);
+    border: var(--it-border-width) solid var(--it-multiselect-tag-border);
+    border-radius: var(--it-multiselect-tag-radius);
+    background-color: var(--it-multiselect-tag-bg);
+    color: var(--it-multiselect-tag-fg);
+    font-size: var(--it-multiselect-tag-font-size);
+    line-height: var(--it-multiselect-tag-line-height);
+  }
+
+  :where(.it-theme) :where(.it-multiselect-remove) {
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--it-multiselect-remove-size);
+    block-size: var(--it-multiselect-remove-size);
+    padding: 0;
+    border: 0;
+    border-radius: var(--it-multiselect-tag-radius);
+    background: transparent;
+    color: inherit;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  :where(.it-theme) :where(.it-multiselect-remove):hover:not(:disabled) {
+    background-color: var(--it-multiselect-remove-hover-bg);
+    opacity: 1;
+  }
+
+  :where(.it-theme) :where(.it-multiselect-remove):focus-visible {
+    outline: var(--it-multiselect-focus-width) solid var(--it-multiselect-focus-ring);
+    outline-offset: var(--it-multiselect-focus-offset);
+  }
+
+  :where(.it-theme) :where(.it-multiselect-remove):disabled {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    opacity: var(--it-multiselect-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  :where(.it-theme) :where(.it-multiselect-placeholder) {
+    color: var(--it-multiselect-placeholder-fg);
+  }
+
+  :where(.it-theme) :where(.it-multiselect-toggle) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    inline-size: var(--it-multiselect-toggle-size);
+    block-size: var(--it-multiselect-toggle-size);
+    margin-inline-start: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--it-multiselect-tag-radius);
+    background: transparent;
+    color: var(--it-multiselect-icon-color);
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      color var(--it-multiselect-duration) var(--it-multiselect-easing),
+      opacity var(--it-multiselect-duration) var(--it-multiselect-easing);
+  }
+
+  :where(.it-theme) :where(.it-multiselect-toggle):hover:not(:disabled) {
+    color: var(--it-multiselect-icon-active-color);
+    opacity: 1;
+  }
+
+  :where(.it-theme) :where(.it-multiselect-toggle):focus-visible {
+    outline: var(--it-multiselect-focus-width) solid var(--it-multiselect-focus-ring);
+    outline-offset: var(--it-multiselect-focus-offset);
+  }
+
+  :where(.it-theme) :where(.it-multiselect-toggle):disabled {
+    border: 0;
+    background: transparent;
+    color: var(--it-multiselect-icon-color);
+    opacity: var(--it-multiselect-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  :where(.it-theme) :where(.it-multiselect-chevron) {
+    inline-size: var(--it-multiselect-icon-size);
+    block-size: var(--it-multiselect-icon-size);
+    transition: rotate var(--it-multiselect-duration) var(--it-multiselect-easing);
+  }
+
+  :where(.it-theme) :where(.it-multiselect-open) :where(.it-multiselect-chevron) {
+    rotate: 180deg;
+  }
+
+  :where(.it-theme) :where(.it-multiselect-option) {
+    display: flex;
+    align-items: center;
+    gap: var(--it-multiselect-option-gap);
+  }
+
+  :where(.it-theme) :where(.it-multiselect-option-disabled) {
+    color: var(--it-multiselect-option-disabled-fg);
+    cursor: not-allowed;
+  }
+
+  :where(.it-theme) :where(.it-multiselect-mark) {
+    display: inline-block;
+    flex: none;
+    inline-size: var(--it-multiselect-mark-size);
+    block-size: var(--it-multiselect-mark-size);
+    border: var(--it-border-width) solid var(--it-multiselect-mark-border);
+    border-radius: var(--it-multiselect-mark-radius);
+    background-color: transparent;
+  }
+
+  :where(.it-theme) :where(.it-multiselect-option)[aria-selected='true'] :where(.it-multiselect-mark) {
+    border-color: var(--it-multiselect-mark-bg);
+    background-color: var(--it-multiselect-mark-bg);
+  }
+
+  :where(.it-theme) :where(.it-multiselect-option-active) :where(.it-multiselect-mark) {
+    border-color: currentColor;
+  }
+
+  :where(.it-theme)
+    :where(.it-multiselect-option-active)[aria-selected='true']
+    :where(.it-multiselect-mark) {
+    background-color: currentColor;
+  }
+}
+
+@layer it.variants {
+  .it-multiselect-tag-accent {
+    --it-multiselect-tag-bg: var(--it-multiselect-tag-accent-bg);
+    --it-multiselect-tag-fg: var(--it-multiselect-tag-accent-fg);
+    --it-multiselect-tag-border: var(--it-multiselect-tag-accent-border);
+  }
+
+  .it-multiselect-tag-neutral {
+    --it-multiselect-tag-bg: var(--it-multiselect-tag-neutral-bg);
+    --it-multiselect-tag-fg: var(--it-multiselect-tag-neutral-fg);
+    --it-multiselect-tag-border: var(--it-multiselect-tag-neutral-border);
+  }
+
+  .it-multiselect-tag-success {
+    --it-multiselect-tag-bg: var(--it-multiselect-tag-success-bg);
+    --it-multiselect-tag-fg: var(--it-multiselect-tag-success-fg);
+    --it-multiselect-tag-border: var(--it-multiselect-tag-success-border);
+  }
+
+  .it-multiselect-tag-warning {
+    --it-multiselect-tag-bg: var(--it-multiselect-tag-warning-bg);
+    --it-multiselect-tag-fg: var(--it-multiselect-tag-warning-fg);
+    --it-multiselect-tag-border: var(--it-multiselect-tag-warning-border);
+  }
+
+  .it-multiselect-tag-danger {
+    --it-multiselect-tag-bg: var(--it-multiselect-tag-danger-bg);
+    --it-multiselect-tag-fg: var(--it-multiselect-tag-danger-fg);
+    --it-multiselect-tag-border: var(--it-multiselect-tag-danger-border);
+  }
+
+  .it-multiselect-tag-info {
+    --it-multiselect-tag-bg: var(--it-multiselect-tag-info-bg);
+    --it-multiselect-tag-fg: var(--it-multiselect-tag-info-fg);
+    --it-multiselect-tag-border: var(--it-multiselect-tag-info-border);
+  }
+}

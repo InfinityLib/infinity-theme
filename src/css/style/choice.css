@@ -1,0 +1,37 @@
+/*
+ * Choice values: the skin of components/choice.css.
+ *
+ * Base knobs describe the resting choice; state knobs let the contract
+ * switch values without holding design decisions. A rebrand edits this file
+ * only.
+ */
+@layer it.tokens {
+  :where(.it-theme) {
+    --it-choice-group-gap: var(--it-space-2);
+    --it-choice-border-width: var(--it-border-width);
+    --it-choice-radius: var(--it-radius);
+    --it-choice-min-height: var(--it-control-height-sm);
+    --it-choice-padding-block: var(--it-space-1);
+    --it-choice-padding-inline: var(--it-control-padding-sm);
+    --it-choice-font-size: var(--it-font-size-2);
+    --it-choice-line-height: var(--it-line-height-tight);
+    --it-choice-font-weight: var(--it-font-weight-medium);
+    --it-choice-checked-font-weight: var(--it-font-weight-semibold);
+    --it-choice-duration: var(--it-duration);
+    --it-choice-easing: var(--it-easing-standard);
+    --it-choice-focus-width: var(--it-focus-width);
+    --it-choice-focus-ring: var(--it-focus-ring);
+    --it-choice-focus-offset: var(--it-focus-offset);
+
+    --it-choice-bg: transparent;
+    --it-choice-fg: var(--it-fg);
+    --it-choice-border: transparent;
+    --it-choice-hover-bg: var(--it-surface);
+    --it-choice-checked-bg: var(--it-accent);
+    --it-choice-checked-fg: var(--it-accent-fg);
+    --it-choice-checked-border: var(--it-accent);
+    --it-choice-disabled-bg: var(--it-disabled-bg);
+    --it-choice-disabled-fg: var(--it-disabled-fg);
+    --it-choice-disabled-border: var(--it-disabled-border);
+  }
+}

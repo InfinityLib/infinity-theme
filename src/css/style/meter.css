@@ -1,0 +1,17 @@
+/*
+ * Meter values: the skin of components/meter.css.
+ *
+ * The track and radius mirror progress, while the optimum, suboptimum and
+ * even-less-good regions read the semantic status pairs.
+ */
+@layer it.tokens {
+  :where(.it-theme) {
+    --it-meter-height: var(--it-space-2);
+    --it-meter-radius: var(--it-radius);
+    --it-meter-track: color-mix(in oklab, var(--it-fg) 12%, transparent);
+    --it-meter-color: var(--it-meter-optimum-color);
+    --it-meter-optimum-color: var(--it-success);
+    --it-meter-suboptimum-color: var(--it-warning);
+    --it-meter-even-less-good-color: var(--it-danger);
+  }
+}

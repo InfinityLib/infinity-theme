@@ -1,0 +1,19 @@
+/*
+ * Skeleton values: the skin of components/skeleton.css.
+ *
+ * Dimensions come from the spacing scale, colours from a tint of the
+ * foreground over the active surface and radius from --it-radius, so the
+ * shimmer reads correctly in both colour modes.
+ */
+@layer it.tokens {
+  :where(.it-theme) {
+    --it-skeleton-inline-size: 100%;
+    --it-skeleton-block-size: var(--it-space-4);
+    --it-skeleton-radius: var(--it-radius);
+    --it-skeleton-circle-radius: var(--it-radius-full);
+    --it-skeleton-bg: color-mix(in oklab, var(--it-fg) 10%, transparent);
+    --it-skeleton-highlight: color-mix(in oklab, var(--it-fg) 18%, transparent);
+    --it-skeleton-duration: 1.4s;
+    --it-skeleton-easing: var(--it-easing-standard);
+  }
+}

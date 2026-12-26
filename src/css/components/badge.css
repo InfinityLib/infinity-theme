@@ -1,0 +1,141 @@
+/*
+ * Badge contract.
+ *
+ * Structure, states and variant classes only: every design value is a
+ * --it-badge-* knob bound in style/badge.css. Variants turn knobs, they never
+ * hold values.
+ */
+@layer it.base {
+  :where(.it-theme) :where(.it-badge) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--it-badge-gap);
+    padding-inline: var(--it-badge-padding);
+    border: var(--it-badge-border-width) solid var(--it-badge-border);
+    border-radius: var(--it-badge-radius);
+    background-color: var(--it-badge-bg);
+    color: var(--it-badge-fg);
+    font-size: var(--it-badge-font-size);
+    line-height: var(--it-badge-line-height);
+    white-space: nowrap;
+  }
+
+  /* Reset the theme's bare button box so the remove control stays the size of
+   * its icon inside the badge. */
+  :where(.it-theme) :where(.it-badge-remove) {
+    display: inline-grid;
+    place-items: center;
+    inline-size: auto;
+    block-size: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--it-badge-radius);
+    background-color: var(--it-badge-remove-bg);
+    color: inherit;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  /* Keep the state pseudo-classes outside :where so these rules outrank the
+   * generic button rules of the same layer. */
+  :where(.it-theme) :where(.it-badge-remove):disabled {
+    border: 0;
+    background-color: var(--it-badge-remove-bg);
+    color: inherit;
+    cursor: not-allowed;
+    opacity: var(--it-badge-remove-disabled-opacity);
+  }
+
+  :where(.it-theme) :where(.it-badge-remove):focus-visible {
+    outline: var(--it-badge-focus-width) solid var(--it-badge-focus-ring);
+    outline-offset: var(--it-badge-focus-offset);
+  }
+}
+
+@layer it.variants {
+  .it-badge-neutral {
+    --it-badge-bg: var(--it-badge-neutral-bg);
+    --it-badge-fg: var(--it-badge-neutral-fg);
+    --it-badge-border: var(--it-badge-neutral-border);
+    --it-badge-outline-fg: var(--it-badge-neutral-outline-fg);
+    --it-badge-soft-tint: var(--it-badge-neutral-soft-tint);
+    --it-badge-soft-ink: var(--it-badge-neutral-soft-ink);
+  }
+
+  .it-badge-primary {
+    --it-badge-bg: var(--it-badge-primary-bg);
+    --it-badge-fg: var(--it-badge-primary-fg);
+    --it-badge-border: var(--it-badge-primary-border);
+    --it-badge-outline-fg: var(--it-badge-primary-outline-fg);
+    --it-badge-soft-tint: var(--it-badge-primary-soft-tint);
+    --it-badge-soft-ink: var(--it-badge-primary-soft-ink);
+  }
+
+  .it-badge-success {
+    --it-badge-bg: var(--it-badge-success-bg);
+    --it-badge-fg: var(--it-badge-success-fg);
+    --it-badge-border: var(--it-badge-success-border);
+    --it-badge-outline-fg: var(--it-badge-success-outline-fg);
+    --it-badge-soft-tint: var(--it-badge-success-soft-tint);
+    --it-badge-soft-ink: var(--it-badge-success-soft-ink);
+  }
+
+  .it-badge-warning {
+    --it-badge-bg: var(--it-badge-warning-bg);
+    --it-badge-fg: var(--it-badge-warning-fg);
+    --it-badge-border: var(--it-badge-warning-border);
+    --it-badge-outline-fg: var(--it-badge-warning-outline-fg);
+    --it-badge-soft-tint: var(--it-badge-warning-soft-tint);
+    --it-badge-soft-ink: var(--it-badge-warning-soft-ink);
+  }
+
+  .it-badge-danger {
+    --it-badge-bg: var(--it-badge-danger-bg);
+    --it-badge-fg: var(--it-badge-danger-fg);
+    --it-badge-border: var(--it-badge-danger-border);
+    --it-badge-outline-fg: var(--it-badge-danger-outline-fg);
+    --it-badge-soft-tint: var(--it-badge-danger-soft-tint);
+    --it-badge-soft-ink: var(--it-badge-danger-soft-ink);
+  }
+
+  .it-badge-info {
+    --it-badge-bg: var(--it-badge-info-bg);
+    --it-badge-fg: var(--it-badge-info-fg);
+    --it-badge-border: var(--it-badge-info-border);
+    --it-badge-outline-fg: var(--it-badge-info-outline-fg);
+    --it-badge-soft-tint: var(--it-badge-info-soft-tint);
+    --it-badge-soft-ink: var(--it-badge-info-soft-ink);
+  }
+
+  .it-badge-ghost {
+    --it-badge-bg: var(--it-badge-ghost-bg);
+    --it-badge-fg: var(--it-badge-ghost-fg);
+    --it-badge-border: var(--it-badge-ghost-border);
+    --it-badge-outline-fg: var(--it-badge-ghost-outline-fg);
+    --it-badge-soft-tint: var(--it-badge-ghost-soft-tint);
+    --it-badge-soft-ink: var(--it-badge-ghost-soft-ink);
+  }
+
+  .it-badge-outline {
+    background-color: var(--it-badge-outline-bg);
+    color: var(--it-badge-outline-fg);
+  }
+
+  /* Soft: a tint of the variant colour as the surface, and a readable ink
+   * mixed towards the foreground. Status hues are pulled towards the
+   * foreground so small text stays readable. */
+  .it-badge-soft {
+    border-color: var(--it-badge-soft-border);
+    background-color: color-mix(
+      in oklab,
+      var(--it-badge-soft-tint) var(--it-badge-soft-mix),
+      var(--it-bg)
+    );
+    color: var(--it-badge-soft-ink);
+  }
+
+  .it-badge-sm {
+    padding-inline: var(--it-badge-sm-padding);
+    font-size: var(--it-badge-sm-font-size);
+  }
+}

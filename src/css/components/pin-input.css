@@ -1,0 +1,23 @@
+/*
+ * PIN input: a row of single-character inputs, low variance, direct token
+ * consumption with no value layer. Cells reuse the input family classes for
+ * border, radius, surface, focus and disabled states.
+ */
+@layer it.base {
+  :where(.it-theme) :where(.it-pin-input) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--it-space-2);
+  }
+
+  :where(.it-theme) :where(.it-pin-input-cell) {
+    flex: none;
+    inline-size: var(--it-input-height);
+    padding: 0;
+    font-family: var(--it-font-mono);
+    font-weight: var(--it-font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+}

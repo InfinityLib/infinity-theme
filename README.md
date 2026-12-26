@@ -179,8 +179,11 @@ classes and any utility framework share the same scale:
 | `--it-section-gap` | Vertical rhythm between sections | `--it-space-7` |
 
 The library ships no layout components on purpose: the arrangement of a
-page belongs to the application. Use the structural tokens from your own
-classes:
+page belongs to the application. Typography carries no vertical margin by
+default: headings, paragraphs, blockquotes, figures, rules and preformatted
+blocks reset their margin to zero. The layout owns the rhythm through gap or
+padding on its sections and stacks, and composed components provide their own
+internal gaps. Use the structural tokens from your own classes:
 
 ```css
 .app-main {
@@ -200,10 +203,33 @@ classes:
 Base HTML elements are styled inside `.it-theme` without classes, one file per
 component under `src/css/components/`. Opt-in `it-*` classes carry variants,
 sizes and states: buttons (`it-btn-primary`, `it-btn-sm`, `it-btn-ghost`,
-...), form controls (`it-input-invalid`, `it-select-lg`, `it-field`,
-`it-field-error`, ...), choice groups (`it-choice-group-2`, `it-choice`),
-navigation (`it-nav-link`) and text helpers (`it-h5`, `it-p`, `it-small`,
-`it-lead`, `it-muted`, `it-mark`).
+...), badges (`it-badge-primary`, `it-badge-soft`, `it-badge-outline`,
+`it-badge-sm`, ...), alerts (`it-alert-success`, `it-alert-warning`,
+`it-alert-danger`, ...), progress bars (`it-progress-success`,
+`it-progress-warning`, `it-progress-danger`, ...), steps
+(`it-steps-vertical`), form controls (`it-input-invalid`, `it-select-lg`,
+`it-field`, `it-field-error`, ...), file inputs (`it-file-input`, with the shared size and
+state classes `it-file-input-sm`, `it-file-input-primary`,
+`it-file-input-invalid`; the native picker area is styled without its own
+frame or background, leaving a divider that reuses the input border),
+switches (`it-switch-sm`, `it-switch-lg`, ...), ranges, disclosures
+(`it-disclosure`, `it-disclosure-icon-chevron`, `it-disclosure-icon-plus`,
+`it-disclosure-icon-start`, `it-disclosure-icon-end`), skeletons
+(`it-skeleton`, `it-skeleton-circle`, `it-skeleton-static`,
+`it-skeleton-block`), spinners (`it-spinner-accent`, `it-spinner-sm`,
+`it-spinner-lg`, `it-spinner-circle`, `it-spinner-square`, ...), pulsing dots
+(`it-dots`, `it-dots-accent`, `it-dots-sm`, `it-dots-circle`,
+`it-dots-square`, ...), avatars (`it-avatar`, `it-avatar-sm`, `it-avatar-lg`,
+`it-avatar-circle`, `it-avatar-square`), choice
+groups (`it-choice-group-2`, `it-choice`), ratings (`it-rating`,
+`it-rating-option`, `it-rating-icon`), meters (`it-meter`), keyboard keys
+(`it-kbd`, `it-kbd-sm`, `it-kbd-md`, `it-kbd-lg`), comboboxes (`it-combobox`,
+`it-listbox`, `it-listbox-option`, ...), multi-selects (`it-multiselect`,
+`it-multiselect-tag`, `it-multiselect-tag-success`, ...), PIN and OTP inputs
+(`it-pin-input`, `it-pin-input-cell`), file dropzones
+(`it-file-dropzone`, `it-file-dropzone-invalid`, ...), navigation (`it-nav-link`)
+and text helpers (`it-h5`, `it-p`, `it-small`, `it-lead`, `it-muted`,
+`it-mark`).
 
 High-variance families split into a **contract** and a **skin**:
 
@@ -213,12 +239,31 @@ High-variance families split into a **contract** and a **skin**:
   derived value. A rebrand edits the skin only, never the contract
   (see `docs/skins/cold.css` for a rebind-only rebrand of a family).
 
-Low-variance families (headings, paragraphs, links, tables, ...) consume the
-semantic tokens directly and have no skin file.
+Low-variance families (headings, paragraphs, tables, ...) consume the semantic
+tokens directly and have no skin file. Small element families such as links,
+inline code and blockquotes bind their few design values in `src/css/style/`
+files as well.
 
 A knob consumed by a contract must be bound by its skin: an unbound knob
 silently falls back to nothing. Keep the two lists equal when either side
 changes.
+
+## Testing
+
+The source ships with a dependency-free architecture suite run with Node:
+
+```sh
+bun run test
+```
+
+It pins the cascade layer order, the single-import stylesheet graph, the
+foundations, skins, contracts order, the binding of every consumed `--it-*`
+variable, the structural discipline of contracts (no raw colours, `:root` or
+`!important`), brand-neutral tokens and the package entry points.
+
+Visual rendering and interactive states are still checked in a consuming
+application or demo page, in light and dark mode, including focus and disabled
+states.
 
 ## Accessibility
 

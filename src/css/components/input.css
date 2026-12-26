@@ -3,7 +3,8 @@
  *
  * Structure only: design values are --it-input-* knobs bound in
  * style/input.css. Select and textarea specific contracts extend this family
- * in select.css and textarea.css.
+ * in select.css and textarea.css; the file input contract in file-input.css
+ * styles the native picker button of the same family.
  */
 @layer it.base {
   :where(.it-theme)
@@ -62,6 +63,10 @@
     cursor: not-allowed;
   }
 
+  :where(.it-theme) :where(input[readonly], textarea[readonly]) {
+    background-color: var(--it-input-readonly-bg);
+  }
+
   /* An explicit aria-invalid state turns the same knob as the class. */
   :where(.it-theme)
     :where(
@@ -71,24 +76,32 @@
     ) {
     --it-input-border: var(--it-input-invalid-border);
   }
+
+  /* Native constraints validate on blur or submit, not while typing. */
+  :where(.it-theme) :where(input:user-invalid, textarea:user-invalid, select:user-invalid) {
+    --it-input-border: var(--it-input-invalid-border);
+  }
 }
 
 @layer it.variants {
   .it-input-primary,
   .it-select-primary,
-  .it-textarea-primary {
+  .it-textarea-primary,
+  .it-file-input-primary {
     --it-input-border: var(--it-input-primary-border);
   }
 
   .it-input-invalid,
   .it-select-invalid,
-  .it-textarea-invalid {
+  .it-textarea-invalid,
+  .it-file-input-invalid {
     --it-input-border: var(--it-input-invalid-border);
   }
 
   .it-input-sm,
   .it-select-sm,
-  .it-textarea-sm {
+  .it-textarea-sm,
+  .it-file-input-sm {
     --it-input-height: var(--it-input-sm-height);
     --it-input-padding: var(--it-input-sm-padding);
     --it-input-font-size: var(--it-input-sm-font-size);
@@ -96,7 +109,8 @@
 
   .it-input-md,
   .it-select-md,
-  .it-textarea-md {
+  .it-textarea-md,
+  .it-file-input-md {
     --it-input-height: var(--it-input-md-height);
     --it-input-padding: var(--it-input-md-padding);
     --it-input-font-size: var(--it-input-md-font-size);
@@ -104,7 +118,8 @@
 
   .it-input-lg,
   .it-select-lg,
-  .it-textarea-lg {
+  .it-textarea-lg,
+  .it-file-input-lg {
     --it-input-height: var(--it-input-lg-height);
     --it-input-padding: var(--it-input-lg-padding);
     --it-input-font-size: var(--it-input-lg-font-size);

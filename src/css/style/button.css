@@ -7,7 +7,7 @@
 @layer it.tokens {
   :where(.it-theme) {
     --it-button-gap: var(--it-space-2);
-    --it-button-height: var(--it-control-height-md);
+    --it-button-height: var(--it-control-height);
     --it-button-padding: var(--it-control-padding-md);
     --it-button-bg: var(--it-surface);
     --it-button-fg: var(--it-surface-fg);
@@ -53,7 +53,7 @@
     --it-button-sm-height: var(--it-control-height-sm);
     --it-button-sm-padding: var(--it-control-padding-sm);
     --it-button-sm-font-size: var(--it-font-size-2);
-    --it-button-md-height: var(--it-control-height-md);
+    --it-button-md-height: var(--it-control-height);
     --it-button-md-padding: var(--it-control-padding-md);
     --it-button-md-font-size: var(--it-font-size-3);
     --it-button-lg-height: var(--it-control-height-lg);

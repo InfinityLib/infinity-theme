@@ -1,0 +1,42 @@
+/*
+ * Switch values: the skin of components/switch.css.
+ *
+ * Every dimension comes from the spacing scale and every colour from a
+ * semantic token, so an application rebind of --it-radius, --it-space-* or
+ * the accent pair reaches the switch without touching its contract.
+ */
+@layer it.tokens {
+  :where(.it-theme) {
+    --it-switch-label-gap: var(--it-space-2);
+    --it-switch-font-size: var(--it-font-size-3);
+    --it-switch-font-weight: var(--it-font-weight-medium);
+
+    --it-switch-width: calc(var(--it-space-5) + var(--it-space-4));
+    --it-switch-height: var(--it-space-5);
+    --it-switch-radius: var(--it-radius);
+    --it-switch-track-bg: var(--it-border);
+    --it-switch-checked-bg: var(--it-accent);
+    --it-switch-thumb-size: var(--it-space-4);
+    --it-switch-thumb-offset: var(--it-space-1);
+    --it-switch-thumb-radius: var(--it-radius);
+    --it-switch-thumb-bg: var(--it-accent-fg);
+    --it-switch-thumb-shadow: 0 1px 2px
+      color-mix(in oklab, var(--it-color-black) 25%, transparent);
+
+    --it-switch-duration: var(--it-duration);
+    --it-switch-easing: var(--it-easing-standard);
+    --it-switch-focus-width: var(--it-focus-width);
+    --it-switch-focus-ring: var(--it-focus-ring);
+    --it-switch-focus-offset: var(--it-focus-offset);
+    --it-switch-disabled-opacity: 0.5;
+
+    --it-switch-sm-width: var(--it-space-6);
+    --it-switch-sm-height: calc(var(--it-space-4) + var(--it-space-1));
+    --it-switch-sm-thumb-size: var(--it-space-3);
+    --it-switch-sm-thumb-offset: var(--it-space-1);
+    --it-switch-lg-width: var(--it-space-7);
+    --it-switch-lg-height: calc(var(--it-space-5) + var(--it-space-1));
+    --it-switch-lg-thumb-size: calc(var(--it-space-4) + var(--it-space-1));
+    --it-switch-lg-thumb-offset: var(--it-space-1);
+  }
+}

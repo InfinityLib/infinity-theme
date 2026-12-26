@@ -1,0 +1,14 @@
+/*
+ * Blockquote values: the skin of components/blockquote.css.
+ *
+ * The accent rule marks the quote edge; the text stays muted and the inline
+ * padding follows the spacing scale.
+ */
+@layer it.tokens {
+  :where(.it-theme) {
+    --it-blockquote-border-width: 3px;
+    --it-blockquote-border: var(--it-accent);
+    --it-blockquote-fg: var(--it-muted);
+    --it-blockquote-padding: var(--it-space-4);
+  }
+}

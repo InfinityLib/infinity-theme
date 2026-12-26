@@ -8,4 +8,22 @@
     padding-block: var(--it-textarea-padding-block);
     resize: vertical;
   }
+
+  :where(.it-theme) :where(.it-textarea-field) {
+    display: grid;
+    gap: var(--it-textarea-counter-gap);
+  }
+
+  :where(.it-theme) :where(.it-textarea-counter) {
+    color: var(--it-textarea-counter-fg);
+    font-size: var(--it-textarea-counter-font-size);
+    line-height: var(--it-line-height-normal);
+    text-align: end;
+  }
+}
+
+@layer it.variants {
+  .it-textarea-counter-limit {
+    color: var(--it-textarea-counter-limit-fg);
+  }
 }

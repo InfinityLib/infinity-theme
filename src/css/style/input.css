@@ -1,6 +1,6 @@
 /*
- * Text field values: the skin of the input family (input, textarea, select).
- * Rebrand here; components/input.css stays untouched.
+ * Text field values: the skin of the input family (input, file input,
+ * textarea, select). Rebrand here; components/input.css stays untouched.
  */
 @layer it.tokens {
   :where(.it-theme) {
@@ -9,7 +9,7 @@
     --it-input-border: var(--it-border);
     --it-input-border-width: var(--it-border-width);
     --it-input-radius: var(--it-radius);
-    --it-input-height: var(--it-control-height-md);
+    --it-input-height: var(--it-control-height);
     --it-input-padding: var(--it-control-padding-md);
     --it-input-font-size: var(--it-font-size-3);
     --it-input-duration: var(--it-duration);
@@ -21,13 +21,14 @@
     --it-input-disabled-bg: var(--it-disabled-bg);
     --it-input-disabled-fg: var(--it-disabled-fg);
     --it-input-disabled-border: var(--it-disabled-border);
+    --it-input-readonly-bg: var(--it-bg);
     --it-input-invalid-border: var(--it-danger);
     --it-input-primary-border: var(--it-accent);
 
     --it-input-sm-height: var(--it-control-height-sm);
     --it-input-sm-padding: var(--it-control-padding-sm);
     --it-input-sm-font-size: var(--it-font-size-2);
-    --it-input-md-height: var(--it-control-height-md);
+    --it-input-md-height: var(--it-control-height);
     --it-input-md-padding: var(--it-control-padding-md);
     --it-input-md-font-size: var(--it-font-size-3);
     --it-input-lg-height: var(--it-control-height-lg);

@@ -1,0 +1,63 @@
+/*
+ * Rating contract: a radiogroup of stars drawn from --it-rating-* knobs
+ * bound in style/rating.css. The native radio stays in the DOM for keyboard
+ * and form behaviour; the icon is decorative.
+ */
+@layer it.base {
+  :where(.it-theme) :where(.it-rating) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--it-rating-gap);
+  }
+
+  :where(.it-theme) :where(.it-rating-option) {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--it-rating-radius);
+    color: var(--it-rating-icon-color);
+    cursor: pointer;
+    transition: color var(--it-rating-duration) var(--it-rating-easing);
+  }
+
+  :where(.it-theme) :where(.it-rating-option) :where(input) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  :where(.it-theme) :where(.it-rating-icon) {
+    display: block;
+    inline-size: var(--it-rating-icon-size);
+    block-size: var(--it-rating-icon-size);
+    fill: currentColor;
+  }
+}
+
+@layer it.variants {
+  .it-rating-option:has(input:checked),
+  .it-rating-option:has(~ .it-rating-option input:checked) {
+    color: var(--it-rating-active-color);
+  }
+
+  .it-rating-option:has(input:focus-visible) {
+    outline: var(--it-rating-focus-width) solid var(--it-rating-focus-ring);
+    outline-offset: var(--it-rating-focus-offset);
+  }
+
+  .it-rating-option:has(input:disabled) {
+    color: var(--it-rating-disabled-color);
+    cursor: not-allowed;
+  }
+
+  .it-rating:has(input:disabled) .it-rating-option {
+    cursor: not-allowed;
+  }
+}

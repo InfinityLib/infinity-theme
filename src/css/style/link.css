@@ -1,0 +1,15 @@
+/*
+ * Link values shared by anchors, link buttons and accent nav links.
+ *
+ * The underline geometry and colour live here so text elements, the button
+ * link variant and nav links stay in step without embedding relative values
+ * in their contracts.
+ */
+@layer it.tokens {
+  :where(.it-theme) {
+    --it-link-color: var(--it-fg);
+    --it-link-underline-color: var(--it-accent);
+    --it-link-underline-offset: 0.15em;
+    --it-link-underline-thickness: 2px;
+  }
+}

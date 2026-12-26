@@ -1,0 +1,21 @@
+/*
+ * Rating values: the skin of components/rating.css.
+ *
+ * Stars use the accent for the selected value and the muted token for the
+ * empty ones, so both colour modes stay readable.
+ */
+@layer it.tokens {
+  :where(.it-theme) {
+    --it-rating-gap: var(--it-space-1);
+    --it-rating-icon-size: var(--it-space-5);
+    --it-rating-icon-color: var(--it-muted);
+    --it-rating-active-color: var(--it-accent);
+    --it-rating-disabled-color: var(--it-disabled-fg);
+    --it-rating-radius: var(--it-radius);
+    --it-rating-duration: var(--it-duration);
+    --it-rating-easing: var(--it-easing-standard);
+    --it-rating-focus-width: var(--it-focus-width);
+    --it-rating-focus-ring: var(--it-focus-ring);
+    --it-rating-focus-offset: var(--it-focus-offset);
+  }
+}

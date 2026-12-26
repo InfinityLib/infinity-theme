@@ -1,0 +1,106 @@
+/*
+ * File dropzone contract: a drag-and-drop area wrapping a visually hidden
+ * native file input. Every design value is an --it-file-dropzone-* knob
+ * bound in style/file-dropzone.css.
+ */
+@layer it.base {
+  :where(.it-theme) :where(.it-file-dropzone) {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--it-file-dropzone-gap);
+    padding: var(--it-file-dropzone-padding-block) var(--it-file-dropzone-padding-inline);
+    border: var(--it-file-dropzone-border-width) dashed var(--it-file-dropzone-border);
+    border-radius: var(--it-file-dropzone-radius);
+    background-color: var(--it-file-dropzone-bg);
+    color: var(--it-file-dropzone-fg);
+    cursor: pointer;
+    transition:
+      border-color var(--it-file-dropzone-duration) var(--it-file-dropzone-easing),
+      background-color var(--it-file-dropzone-duration) var(--it-file-dropzone-easing);
+  }
+
+  :where(.it-theme) :where(.it-file-dropzone-input) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    width: 1px;
+    height: 1px;
+    min-width: 0;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    opacity: 0;
+  }
+
+  :where(.it-theme) :where(.it-file-dropzone-icon) {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--it-file-dropzone-icon-size);
+    block-size: var(--it-file-dropzone-icon-size);
+    color: var(--it-file-dropzone-icon-color);
+  }
+
+  :where(.it-theme) :where(.it-file-dropzone-icon) svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  :where(.it-theme) :where(.it-file-dropzone-body) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--it-file-dropzone-line-gap);
+    min-inline-size: 0;
+  }
+
+  :where(.it-theme) :where(.it-file-dropzone-title) {
+    font-size: var(--it-file-dropzone-title-font-size);
+    font-weight: var(--it-file-dropzone-title-font-weight);
+    line-height: var(--it-line-height-normal);
+  }
+
+  :where(.it-theme) :where(.it-file-dropzone-hint) {
+    color: var(--it-file-dropzone-hint-fg);
+    font-size: var(--it-file-dropzone-hint-font-size);
+    line-height: var(--it-line-height-normal);
+  }
+
+  :where(.it-theme) :where(.it-file-dropzone-files) {
+    color: var(--it-file-dropzone-files-fg);
+    font-size: var(--it-file-dropzone-files-font-size);
+    line-height: var(--it-line-height-normal);
+    overflow-wrap: anywhere;
+  }
+}
+
+@layer it.variants {
+  .it-file-dropzone:hover:not(.it-file-dropzone-disabled) {
+    border-color: var(--it-file-dropzone-hover-border);
+  }
+
+  .it-file-dropzone-dragover {
+    border-color: var(--it-file-dropzone-dragover-border);
+    background-color: var(--it-file-dropzone-dragover-bg);
+  }
+
+  .it-file-dropzone-invalid {
+    border-color: var(--it-file-dropzone-invalid-border);
+  }
+
+  .it-file-dropzone-disabled {
+    border-color: var(--it-file-dropzone-disabled-border);
+    background-color: var(--it-file-dropzone-disabled-bg);
+    color: var(--it-file-dropzone-disabled-fg);
+    cursor: not-allowed;
+  }
+
+  .it-file-dropzone:has(.it-file-dropzone-input:focus-visible) {
+    outline: var(--it-file-dropzone-focus-width) solid var(--it-file-dropzone-focus-ring);
+    outline-offset: var(--it-file-dropzone-focus-offset);
+  }
+}

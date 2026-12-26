@@ -1,0 +1,29 @@
+/*
+ * Spinner values: the skin of components/spinner.css.
+ *
+ * Sizes come from the spacing scale, the ring from the accent and status
+ * pairs, and the current variant follows the surrounding text colour.
+ */
+@layer it.tokens {
+  :where(.it-theme) {
+    --it-spinner-size: var(--it-spinner-md-size);
+    --it-spinner-sm-size: var(--it-space-4);
+    --it-spinner-md-size: var(--it-space-5);
+    --it-spinner-lg-size: var(--it-space-6);
+    --it-spinner-stroke: calc(var(--it-border-width) * 2);
+    --it-spinner-radius: var(--it-spinner-circle-radius);
+    --it-spinner-circle-radius: var(--it-radius-full);
+    --it-spinner-square-radius: var(--it-radius);
+    --it-spinner-track: color-mix(in oklab, var(--it-fg) 18%, transparent);
+    --it-spinner-color: var(--it-spinner-accent-color);
+    --it-spinner-accent-color: var(--it-accent);
+    --it-spinner-neutral-color: var(--it-fg);
+    --it-spinner-success-color: var(--it-success);
+    --it-spinner-warning-color: var(--it-warning);
+    --it-spinner-danger-color: var(--it-danger);
+    --it-spinner-current-color: currentColor;
+    --it-spinner-current-track: color-mix(in oklab, currentColor 20%, transparent);
+    --it-spinner-duration: 0.8s;
+    --it-spinner-easing: linear;
+  }
+}
