@@ -1,0 +1,24 @@
+/*
+ * Progress values: the skin of components/progress.css.
+ *
+ * A rebrand edits this file only; the contract consumes each knob below and
+ * never holds a colour, a size or a spacing value.
+ */
+@layer it.tokens {
+  :where(.it-theme) {
+    --it-progress-height: var(--it-space-2);
+    --it-progress-radius: var(--it-radius);
+    --it-progress-track: color-mix(in oklab, var(--it-fg) 12%, transparent);
+    --it-progress-bar-bg: transparent;
+    --it-progress-color: var(--it-progress-accent-color);
+    --it-progress-indeterminate-width: 35%;
+    --it-progress-indeterminate-duration: 1.4s;
+    --it-progress-indeterminate-easing: linear;
+
+    --it-progress-accent-color: var(--it-accent);
+    --it-progress-success-color: var(--it-success);
+    --it-progress-warning-color: var(--it-warning);
+    --it-progress-danger-color: var(--it-danger);
+    --it-progress-neutral-color: var(--it-fg);
+  }
+}

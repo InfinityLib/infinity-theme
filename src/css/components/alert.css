@@ -1,0 +1,82 @@
+/*
+ * Alert contract.
+ *
+ * Structure and variant classes only: every design value is an --it-alert-*
+ * knob bound in style/alert.css. .it-alert-body is the micro-layout for a
+ * message with a title or a description next to an icon.
+ */
+@layer it.base {
+  :where(.it-theme) :where(.it-alert) {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--it-alert-gap);
+    padding: var(--it-alert-padding);
+    border: var(--it-alert-border-width) solid var(--it-alert-border);
+    border-radius: var(--it-alert-radius);
+    background-color: var(--it-alert-bg);
+    color: var(--it-alert-fg);
+    font-size: var(--it-alert-font-size);
+  }
+
+  :where(.it-theme) :where(.it-alert-body) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--it-alert-body-gap);
+    min-inline-size: 0;
+  }
+
+  /* Links inside an alert follow the alert foreground so they stay readable
+   * on every variant, including the accent fill. */
+  :where(.it-theme) .it-alert a {
+    color: inherit;
+    text-decoration-color: currentColor;
+  }
+
+  :where(.it-theme) .it-alert a:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+@layer it.variants {
+  .it-alert-neutral {
+    --it-alert-bg: var(--it-alert-neutral-bg);
+    --it-alert-fg: var(--it-alert-neutral-fg);
+    --it-alert-border: var(--it-alert-neutral-border);
+  }
+
+  .it-alert-primary {
+    --it-alert-bg: var(--it-alert-primary-bg);
+    --it-alert-fg: var(--it-alert-primary-fg);
+    --it-alert-border: var(--it-alert-primary-border);
+  }
+
+  .it-alert-success {
+    --it-alert-bg: var(--it-alert-success-bg);
+    --it-alert-fg: var(--it-alert-success-fg);
+    --it-alert-border: var(--it-alert-success-border);
+  }
+
+  .it-alert-warning {
+    --it-alert-bg: var(--it-alert-warning-bg);
+    --it-alert-fg: var(--it-alert-warning-fg);
+    --it-alert-border: var(--it-alert-warning-border);
+  }
+
+  .it-alert-danger {
+    --it-alert-bg: var(--it-alert-danger-bg);
+    --it-alert-fg: var(--it-alert-danger-fg);
+    --it-alert-border: var(--it-alert-danger-border);
+  }
+
+  .it-alert-info {
+    --it-alert-bg: var(--it-alert-info-bg);
+    --it-alert-fg: var(--it-alert-info-fg);
+    --it-alert-border: var(--it-alert-info-border);
+  }
+
+  .it-alert-ghost {
+    --it-alert-bg: var(--it-alert-ghost-bg);
+    --it-alert-fg: var(--it-alert-ghost-fg);
+    --it-alert-border: var(--it-alert-ghost-border);
+  }
+}

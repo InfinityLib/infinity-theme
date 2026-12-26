@@ -1,0 +1,48 @@
+/*
+ * Alert values: the skin of components/alert.css.
+ *
+ * A rebrand edits this file only; the contract consumes each knob below and
+ * never holds a colour, a size or a spacing value.
+ */
+@layer it.tokens {
+  :where(.it-theme) {
+    --it-alert-gap: var(--it-space-3);
+    --it-alert-padding: var(--it-space-4);
+    --it-alert-radius: var(--it-radius);
+    --it-alert-border-width: var(--it-border-width);
+    --it-alert-font-size: var(--it-font-size-3);
+    --it-alert-body-gap: var(--it-space-1);
+
+    --it-alert-bg: var(--it-surface);
+    --it-alert-fg: var(--it-surface-fg);
+    --it-alert-border: var(--it-border);
+
+    --it-alert-neutral-bg: var(--it-surface);
+    --it-alert-neutral-fg: var(--it-surface-fg);
+    --it-alert-neutral-border: var(--it-border);
+
+    --it-alert-primary-bg: var(--it-accent);
+    --it-alert-primary-fg: var(--it-accent-fg);
+    --it-alert-primary-border: var(--it-accent);
+
+    --it-alert-success-bg: var(--it-success);
+    --it-alert-success-fg: var(--it-success-fg);
+    --it-alert-success-border: var(--it-success);
+
+    --it-alert-warning-bg: var(--it-warning);
+    --it-alert-warning-fg: var(--it-warning-fg);
+    --it-alert-warning-border: var(--it-warning);
+
+    --it-alert-danger-bg: var(--it-danger);
+    --it-alert-danger-fg: var(--it-danger-fg);
+    --it-alert-danger-border: var(--it-danger);
+
+    --it-alert-info-bg: var(--it-info);
+    --it-alert-info-fg: var(--it-info-fg);
+    --it-alert-info-border: var(--it-info);
+
+    --it-alert-ghost-bg: transparent;
+    --it-alert-ghost-fg: var(--it-fg);
+    --it-alert-ghost-border: var(--it-border);
+  }
+}
