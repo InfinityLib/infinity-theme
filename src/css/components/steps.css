@@ -1,0 +1,70 @@
+/*
+ * Steps: ordered list of steps, low variance, direct token consumption.
+ *
+ * The current step is marked with aria-current="step", never only with a
+ * colour. Vertical flow is an opt-in variant class.
+ */
+@layer it.base {
+  :where(.it-theme) :where(.it-steps) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--it-space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: it-step;
+  }
+
+  :where(.it-theme) :where(.it-step) {
+    display: flex;
+    align-items: center;
+    gap: var(--it-space-2);
+    color: var(--it-muted);
+    font-size: var(--it-font-size-2);
+  }
+
+  :where(.it-theme) :where(.it-step)::before {
+    counter-increment: it-step;
+    content: counter(it-step);
+    display: grid;
+    place-items: center;
+    inline-size: calc(var(--it-space-5) + var(--it-space-1));
+    block-size: calc(var(--it-space-5) + var(--it-space-1));
+    border: var(--it-border-width) solid var(--it-border);
+    border-radius: var(--it-radius);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer it.variants {
+  .it-step[aria-current='step'] {
+    color: var(--it-fg);
+    font-weight: var(--it-font-weight-semibold);
+  }
+
+  .it-step[aria-current='step']::before {
+    border-color: var(--it-accent);
+    background-color: var(--it-accent);
+    color: var(--it-accent-fg);
+  }
+
+  .it-steps-vertical {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Label placement around the numbered marker: the marker is the ::before
+   * pseudo-element, so reverse or column flows move the text around it. */
+  .it-steps-label-start .it-step {
+    flex-direction: row-reverse;
+  }
+
+  .it-steps-label-top .it-step {
+    flex-direction: column-reverse;
+  }
+
+  .it-steps-label-bottom .it-step {
+    flex-direction: column;
+  }
+}

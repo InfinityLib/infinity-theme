@@ -1,0 +1,34 @@
+/*
+ * Dots values: the skin of components/dots.css.
+ *
+ * Dot sizes come from the spacing scale, the stagger from a fraction of the
+ * pulse duration, and the colours from the accent and status pairs.
+ */
+@layer it.tokens {
+  :where(.it-theme) {
+    --it-dots-gap: var(--it-space-1);
+    --it-dots-step: 0;
+    --it-dots-dot-size: var(--it-dots-md-dot-size);
+    --it-dots-sm-dot-size: calc(var(--it-space-2) * 0.75);
+    --it-dots-md-dot-size: var(--it-space-2);
+    --it-dots-lg-dot-size: calc(var(--it-space-2) * 1.5);
+    --it-dots-radius: var(--it-dots-circle-radius);
+    --it-dots-circle-radius: var(--it-radius-full);
+    --it-dots-square-radius: var(--it-radius);
+    --it-dots-color: var(--it-dots-accent-color);
+    --it-dots-accent-color: var(--it-accent);
+    --it-dots-neutral-color: var(--it-fg);
+    --it-dots-success-color: var(--it-success);
+    --it-dots-warning-color: var(--it-warning);
+    --it-dots-danger-color: var(--it-danger);
+    --it-dots-current-color: currentColor;
+    --it-dots-duration: 1.2s;
+    --it-dots-easing: var(--it-easing-standard);
+    --it-dots-stagger: 0.16s;
+    --it-dots-min-scale: 0.5;
+    --it-dots-max-scale: 1;
+    --it-dots-fade-opacity: 0.35;
+    --it-dots-max-opacity: 1;
+    --it-dots-min-opacity: var(--it-dots-max-opacity);
+  }
+}

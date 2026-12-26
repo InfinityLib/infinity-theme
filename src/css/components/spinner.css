@@ -1,0 +1,128 @@
+/*
+ * Spinner contract: a decorative loading indicator drawn from --it-spinner-*
+ * knobs bound in style/spinner.css. The wrapper sets role=status and an
+ * accessible label when one is provided; without a label it stays hidden from
+ * assistive technology.
+ *
+ * The circle rotates the whole ring. The square keeps its upright geometry
+ * and moves the accent around its four edges instead, so it never turns into
+ * a diamond while spinning.
+ */
+@layer it.base {
+  :where(.it-theme) :where(.it-spinner) {
+    display: inline-block;
+    flex: none;
+    inline-size: var(--it-spinner-size);
+    block-size: var(--it-spinner-size);
+    border: var(--it-spinner-stroke) solid var(--it-spinner-track);
+    border-block-start-color: var(--it-spinner-color);
+    border-radius: var(--it-spinner-radius);
+    animation: it-spinner-rotate var(--it-spinner-duration) var(--it-spinner-easing) infinite;
+    vertical-align: middle;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(.it-theme) :where(.it-spinner) {
+      animation: none;
+    }
+  }
+}
+
+@keyframes it-spinner-rotate {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes it-spinner-square-chase {
+  0% {
+    border-top-color: var(--it-spinner-color);
+    border-right-color: var(--it-spinner-track);
+    border-bottom-color: var(--it-spinner-track);
+    border-left-color: var(--it-spinner-track);
+  }
+
+  25% {
+    border-top-color: var(--it-spinner-track);
+    border-right-color: var(--it-spinner-color);
+    border-bottom-color: var(--it-spinner-track);
+    border-left-color: var(--it-spinner-track);
+  }
+
+  50% {
+    border-top-color: var(--it-spinner-track);
+    border-right-color: var(--it-spinner-track);
+    border-bottom-color: var(--it-spinner-color);
+    border-left-color: var(--it-spinner-track);
+  }
+
+  75% {
+    border-top-color: var(--it-spinner-track);
+    border-right-color: var(--it-spinner-track);
+    border-bottom-color: var(--it-spinner-track);
+    border-left-color: var(--it-spinner-color);
+  }
+
+  100% {
+    border-top-color: var(--it-spinner-color);
+    border-right-color: var(--it-spinner-track);
+    border-bottom-color: var(--it-spinner-track);
+    border-left-color: var(--it-spinner-track);
+  }
+}
+
+@layer it.variants {
+  .it-spinner-circle {
+    --it-spinner-radius: var(--it-spinner-circle-radius);
+  }
+
+  .it-spinner-square {
+    --it-spinner-radius: var(--it-spinner-square-radius);
+    border-color: var(--it-spinner-track);
+    border-block-start-color: var(--it-spinner-color);
+    animation-name: it-spinner-square-chase;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .it-spinner-square {
+      animation: none;
+    }
+  }
+
+  .it-spinner-sm {
+    --it-spinner-size: var(--it-spinner-sm-size);
+  }
+
+  .it-spinner-md {
+    --it-spinner-size: var(--it-spinner-md-size);
+  }
+
+  .it-spinner-lg {
+    --it-spinner-size: var(--it-spinner-lg-size);
+  }
+
+  .it-spinner-accent {
+    --it-spinner-color: var(--it-spinner-accent-color);
+  }
+
+  .it-spinner-neutral {
+    --it-spinner-color: var(--it-spinner-neutral-color);
+  }
+
+  .it-spinner-success {
+    --it-spinner-color: var(--it-spinner-success-color);
+  }
+
+  .it-spinner-warning {
+    --it-spinner-color: var(--it-spinner-warning-color);
+  }
+
+  .it-spinner-danger {
+    --it-spinner-color: var(--it-spinner-danger-color);
+  }
+
+  .it-spinner-current {
+    --it-spinner-color: var(--it-spinner-current-color);
+    --it-spinner-track: var(--it-spinner-current-track);
+  }
+}

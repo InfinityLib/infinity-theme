@@ -1,0 +1,56 @@
+/*
+ * Avatar contract.
+ *
+ * An image avatar is a native img; an initials or slot avatar is a span with
+ * role=img and an accessible label. Shared --it-avatar-* knobs are bound in
+ * style/avatar.css.
+ */
+@layer it.base {
+  :where(.it-theme) :where(.it-avatar) {
+    display: inline-block;
+    flex: none;
+    overflow: hidden;
+    inline-size: var(--it-avatar-size);
+    block-size: var(--it-avatar-size);
+    border: var(--it-avatar-border-width) solid var(--it-avatar-border);
+    border-radius: var(--it-avatar-radius);
+    background-color: var(--it-avatar-bg);
+    color: var(--it-avatar-fg);
+    object-fit: cover;
+    vertical-align: middle;
+  }
+
+  :where(.it-theme) :where(span.it-avatar) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--it-avatar-font-size);
+    font-weight: var(--it-avatar-font-weight);
+    line-height: 1;
+  }
+}
+
+@layer it.variants {
+  .it-avatar-sm {
+    --it-avatar-size: var(--it-avatar-sm-size);
+    --it-avatar-font-size: var(--it-avatar-sm-font-size);
+  }
+
+  .it-avatar-md {
+    --it-avatar-size: var(--it-avatar-md-size);
+    --it-avatar-font-size: var(--it-avatar-md-font-size);
+  }
+
+  .it-avatar-lg {
+    --it-avatar-size: var(--it-avatar-lg-size);
+    --it-avatar-font-size: var(--it-avatar-lg-font-size);
+  }
+
+  .it-avatar-circle {
+    --it-avatar-radius: var(--it-avatar-circle-radius);
+  }
+
+  .it-avatar-square {
+    --it-avatar-radius: var(--it-avatar-square-radius);
+  }
+}

@@ -1,0 +1,120 @@
+/*
+ * Disclosure contract: native details and summary drawn from
+ * --it-disclosure-* knobs bound in style/disclosure.css.
+ *
+ * The summary hides the native marker and renders its own icon span instead.
+ * Variants choose the icon shape (chevron or plus/cross) and its side.
+ */
+@layer it.base {
+  :where(.it-theme) :where(.it-disclosure) {
+    border: var(--it-disclosure-border-width) solid var(--it-disclosure-border);
+    border-radius: var(--it-disclosure-radius);
+    background-color: var(--it-disclosure-bg);
+    color: var(--it-disclosure-fg);
+    font-size: var(--it-disclosure-font-size);
+  }
+
+  :where(.it-theme) :where(.it-disclosure-summary) {
+    display: flex;
+    align-items: center;
+    gap: var(--it-disclosure-gap);
+    padding: var(--it-disclosure-padding-block) var(--it-disclosure-padding-inline);
+    border-radius: var(--it-disclosure-summary-radius);
+    color: inherit;
+    font-weight: var(--it-disclosure-font-weight);
+    list-style: none;
+    cursor: pointer;
+    transition: background-color var(--it-disclosure-duration) var(--it-disclosure-easing);
+  }
+
+  :where(.it-theme) :where(.it-disclosure-summary)::-webkit-details-marker {
+    display: none;
+  }
+
+  :where(.it-theme) :where(.it-disclosure-summary)::marker {
+    content: '';
+  }
+
+  :where(.it-theme) :where(.it-disclosure-label) {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  :where(.it-theme) :where(.it-disclosure-icon) {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    inline-size: var(--it-disclosure-icon-size);
+    block-size: var(--it-disclosure-icon-size);
+    color: var(--it-disclosure-icon-color);
+    transition:
+      rotate var(--it-disclosure-duration) var(--it-disclosure-easing),
+      color var(--it-disclosure-duration) var(--it-disclosure-easing);
+  }
+
+  :where(.it-theme) :where(.it-disclosure-summary):hover {
+    background-color: var(--it-disclosure-summary-hover-bg);
+  }
+
+  :where(.it-theme) :where(.it-disclosure-summary):focus-visible {
+    outline: var(--it-disclosure-focus-width) solid var(--it-disclosure-focus-ring);
+    outline-offset: var(--it-disclosure-focus-offset);
+  }
+
+  :where(.it-theme) :where(.it-disclosure-content) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--it-disclosure-content-gap);
+    padding: 0 var(--it-disclosure-padding-inline) var(--it-disclosure-padding-block);
+  }
+}
+
+@layer it.variants {
+  .it-disclosure-icon-chevron .it-disclosure-icon::before {
+    content: '';
+    inline-size: var(--it-disclosure-chevron-size);
+    block-size: var(--it-disclosure-chevron-size);
+    border: 0 solid currentColor;
+    border-inline-end-width: var(--it-disclosure-icon-stroke);
+    border-block-end-width: var(--it-disclosure-icon-stroke);
+    rotate: -45deg;
+    transition: rotate var(--it-disclosure-duration) var(--it-disclosure-easing);
+  }
+
+  .it-disclosure[open].it-disclosure-icon-chevron .it-disclosure-icon::before {
+    rotate: 45deg;
+  }
+
+  .it-disclosure-icon-plus .it-disclosure-icon::before,
+  .it-disclosure-icon-plus .it-disclosure-icon::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    background-color: currentColor;
+  }
+
+  .it-disclosure-icon-plus .it-disclosure-icon::before {
+    inline-size: 100%;
+    block-size: var(--it-disclosure-icon-stroke);
+  }
+
+  .it-disclosure-icon-plus .it-disclosure-icon::after {
+    inline-size: var(--it-disclosure-icon-stroke);
+    block-size: 100%;
+  }
+
+  .it-disclosure[open].it-disclosure-icon-plus .it-disclosure-icon {
+    rotate: 45deg;
+  }
+
+  .it-disclosure[open] .it-disclosure-icon {
+    color: var(--it-disclosure-icon-open);
+  }
+
+  .it-disclosure-icon-end .it-disclosure-icon {
+    order: 1;
+  }
+}

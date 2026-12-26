@@ -15,26 +15,39 @@
  * rebind the same knob.
  */
 @import './style/button.css';
+@import './style/badge.css';
 @import './style/link.css';
 @import './style/input.css';
 @import './style/textarea.css';
 @import './style/select.css';
+@import './style/disclosure.css';
+@import './style/skeleton.css';
+@import './style/spinner.css';
+@import './style/dots.css';
+@import './style/avatar.css';
 @import './style/kbd.css';
 @import './style/code.css';
 @import './style/blockquote.css';
 
 /* Contracts: one file per component, one knob namespace per family. */
 @import './components/button.css';
+@import './components/badge.css';
 @import './components/input.css';
 @import './components/textarea.css';
 @import './components/select.css';
 @import './components/checkbox.css';
 @import './components/radio.css';
 @import './components/range.css';
+@import './components/disclosure.css';
+@import './components/skeleton.css';
+@import './components/spinner.css';
+@import './components/dots.css';
+@import './components/avatar.css';
 @import './components/kbd.css';
 @import './components/label.css';
 @import './components/fieldset.css';
 @import './components/meter.css';
+@import './components/steps.css';
 @import './components/field.css';
 @import './components/choice.css';
 @import './components/nav-link.css';

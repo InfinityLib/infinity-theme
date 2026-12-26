@@ -1,0 +1,27 @@
+/*
+ * Avatar values: the skin of components/avatar.css.
+ *
+ * Sizes come from the spacing scale and control height, initials use the
+ * accent pair, and the circle uses --it-radius-full while the square follows
+ * --it-radius.
+ */
+@layer it.tokens {
+  :where(.it-theme) {
+    --it-avatar-size: var(--it-avatar-md-size);
+    --it-avatar-font-size: var(--it-avatar-md-font-size);
+    --it-avatar-sm-size: var(--it-space-6);
+    --it-avatar-md-size: var(--it-control-height);
+    --it-avatar-lg-size: var(--it-space-8);
+    --it-avatar-sm-font-size: var(--it-font-size-1);
+    --it-avatar-md-font-size: var(--it-font-size-2);
+    --it-avatar-lg-font-size: var(--it-font-size-4);
+    --it-avatar-font-weight: var(--it-font-weight-semibold);
+    --it-avatar-radius: var(--it-avatar-circle-radius);
+    --it-avatar-circle-radius: var(--it-radius-full);
+    --it-avatar-square-radius: var(--it-radius);
+    --it-avatar-bg: var(--it-accent);
+    --it-avatar-fg: var(--it-accent-fg);
+    --it-avatar-border-width: var(--it-border-width);
+    --it-avatar-border: var(--it-border);
+  }
+}

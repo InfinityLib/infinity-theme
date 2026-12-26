@@ -1,0 +1,62 @@
+/*
+ * Skeleton contract.
+ *
+ * A skeleton is decorative, so the root is a span: span is valid inside
+ * phrasing content such as headings, paragraphs, buttons and labels, where a
+ * div would break the content model. CSS display handles block layout through
+ * the it-skeleton-block variant.
+ */
+@layer it.base {
+  :where(.it-theme) :where(.it-skeleton) {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    inline-size: var(--it-skeleton-inline-size);
+    block-size: var(--it-skeleton-block-size);
+    border-radius: var(--it-skeleton-radius);
+    background-color: var(--it-skeleton-bg);
+    vertical-align: middle;
+  }
+
+  :where(.it-theme) :where(.it-skeleton)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+      90deg,
+      transparent,
+      var(--it-skeleton-highlight),
+      transparent
+    );
+    translate: -100% 0;
+    animation: it-skeleton-shimmer var(--it-skeleton-duration)
+      var(--it-skeleton-easing) infinite;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(.it-theme) :where(.it-skeleton)::after {
+      display: none;
+    }
+  }
+}
+
+@keyframes it-skeleton-shimmer {
+  to {
+    translate: 100% 0;
+  }
+}
+
+@layer it.variants {
+  .it-skeleton-circle {
+    border-radius: var(--it-skeleton-circle-radius);
+  }
+
+  .it-skeleton-static::after {
+    display: none;
+  }
+
+  .it-skeleton-block {
+    display: block;
+  }
+}
