@@ -14,6 +14,9 @@
   "sideEffects": [
     "**/*.css"
   ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
   "exports": {
     ".": {
       "types": "./index.d.ts",
