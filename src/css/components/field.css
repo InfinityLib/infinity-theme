@@ -11,6 +11,20 @@
     font-weight: var(--it-font-weight-medium);
   }
 
+  .it-field-marker {
+    color: var(--it-muted);
+    font-size: var(--it-font-size-2);
+    font-weight: var(--it-font-weight-normal);
+  }
+
+  .it-field-marker-required {
+    color: var(--it-danger);
+  }
+
+  .it-field-marker-optional {
+    color: var(--it-muted);
+  }
+
   /* The heading row of a field: the label beside the help control. Component
      micro-layout, not page arrangement. */
   .it-field-heading {
