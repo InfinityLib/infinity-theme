@@ -28,7 +28,7 @@
       opacity var(--it-button-duration) var(--it-button-easing);
   }
 
-  :where(.it-theme) :where(button, .it-btn):hover:not(:disabled) {
+  :where(.it-theme) :where(button, .it-btn):hover:not(:disabled):not([aria-disabled='true']) {
     opacity: var(--it-button-hover-opacity);
   }
 
@@ -37,7 +37,8 @@
     outline-offset: var(--it-button-focus-offset);
   }
 
-  :where(.it-theme) :where(button, .it-btn):disabled {
+  :where(.it-theme) :where(button, .it-btn):disabled,
+  :where(.it-theme) :where(button, .it-btn)[aria-disabled='true'] {
     background-color: var(--it-button-disabled-bg);
     color: var(--it-button-disabled-fg);
     border-color: var(--it-button-disabled-border);
@@ -59,7 +60,7 @@
     --it-button-border-color: var(--it-button-ghost-border);
   }
 
-  .it-btn-ghost:hover:not(:disabled) {
+  .it-btn-ghost:hover:not(:disabled):not([aria-disabled='true']) {
     --it-button-bg: var(--it-button-ghost-hover-bg);
   }
 
@@ -82,7 +83,7 @@
     --it-button-padding: var(--it-button-link-padding);
     height: var(--it-button-link-height);
     text-decoration: underline;
-    text-underline-offset: 0.15em;
+    text-underline-offset: var(--it-link-underline-offset);
   }
 
   .it-btn-sm {
