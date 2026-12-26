@@ -13,7 +13,11 @@
     box-sizing: border-box;
   }
 
-  :where(.it-theme) :where(h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd) {
+  /* Typography carries no vertical margin. The layout owns the rhythm:
+   * sections, stacks and composed components space their children with gap
+   * or padding, so a paragraph dropped into a slot never pushes the frame. */
+  :where(.it-theme)
+    :where(h1, h2, h3, h4, h5, h6, p, figure, figcaption, blockquote, dl, dd, hr, pre) {
     margin: 0;
   }
 
