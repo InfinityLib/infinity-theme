@@ -1,16 +1,64 @@
 /*
- * Checkbox: direct token consumption, low variance, no value layer.
+ * Checkbox contract.
+ *
+ * A native checkbox drawn from --it-checkbox-* knobs bound in
+ * style/checkbox.css. The radius is capped so a large --it-radius can round
+ * the corners without ever turning the box into a radio circle.
  */
 @layer it.base {
-  :where(.it-theme) :where(input[type='checkbox']) {
-    width: 1rem;
-    height: 1rem;
-    accent-color: var(--it-accent);
+  :where(.it-theme) :where(input[type='checkbox']:not(.it-switch-control)) {
+    appearance: none;
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--it-checkbox-size);
+    block-size: var(--it-checkbox-size);
+    margin: 0;
+    border: var(--it-checkbox-border-width) solid var(--it-checkbox-border);
+    border-radius: var(--it-checkbox-radius);
+    background-color: var(--it-checkbox-bg);
+    color: var(--it-checkbox-checked-fg);
+    cursor: pointer;
+    transition:
+      background-color var(--it-checkbox-duration) var(--it-checkbox-easing),
+      border-color var(--it-checkbox-duration) var(--it-checkbox-easing);
+  }
+
+  :where(.it-theme) :where(input[type='checkbox']:not(.it-switch-control))::after {
+    content: '';
+    inline-size: var(--it-checkbox-mark-width);
+    block-size: var(--it-checkbox-mark-height);
+    border: solid currentColor;
+    border-width: 0 var(--it-checkbox-mark-stroke) var(--it-checkbox-mark-stroke) 0;
+    rotate: 45deg;
+    translate: 0 var(--it-checkbox-mark-offset);
+    opacity: 0;
+    transition: opacity var(--it-checkbox-duration) var(--it-checkbox-easing);
+  }
+
+  :where(.it-theme) :where(input[type='checkbox']:not(.it-switch-control):checked) {
+    border-color: var(--it-checkbox-checked-bg);
+    background-color: var(--it-checkbox-checked-bg);
+  }
+
+  :where(.it-theme) :where(input[type='checkbox']:not(.it-switch-control):checked)::after {
+    opacity: 1;
+  }
+
+  :where(.it-theme) :where(input[type='checkbox']:not(.it-switch-control):focus-visible) {
+    outline: var(--it-checkbox-focus-width) solid var(--it-checkbox-focus-ring);
+    outline-offset: var(--it-checkbox-focus-offset);
+  }
+
+  :where(.it-theme) :where(input[type='checkbox']:not(.it-switch-control):disabled) {
+    border-color: var(--it-checkbox-disabled-border);
+    background-color: var(--it-checkbox-disabled-bg);
+    color: var(--it-checkbox-disabled-fg);
+    cursor: not-allowed;
   }
 }
 
 @layer it.variants {
   .it-checkbox-primary {
-    accent-color: var(--it-accent);
+    --it-checkbox-checked-bg: var(--it-checkbox-primary-bg);
   }
 }

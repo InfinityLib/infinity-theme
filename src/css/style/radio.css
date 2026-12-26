@@ -1,0 +1,17 @@
+/*
+ * Radio values: the skin of components/radio.css.
+ *
+ * The radio keeps its native appearance and draws its accent from the accent
+ * token; the invalid state falls back to the danger hue.
+ */
+@layer it.tokens {
+  :where(.it-theme) {
+    --it-radio-size: var(--it-space-4);
+    --it-radio-accent: var(--it-accent);
+    --it-radio-invalid-accent: var(--it-danger);
+    --it-radio-focus-width: var(--it-focus-width);
+    --it-radio-focus-ring: var(--it-focus-ring);
+    --it-radio-focus-offset: var(--it-focus-offset);
+    --it-radio-disabled-opacity: 0.5;
+  }
+}

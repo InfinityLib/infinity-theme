@@ -1,0 +1,36 @@
+/*
+ * File dropzone values: the skin of components/file-dropzone.css.
+ */
+@layer it.tokens {
+  :where(.it-theme) {
+    --it-file-dropzone-gap: var(--it-space-3);
+    --it-file-dropzone-padding-block: var(--it-space-5);
+    --it-file-dropzone-padding-inline: var(--it-space-5);
+    --it-file-dropzone-border-width: var(--it-border-width);
+    --it-file-dropzone-border: var(--it-border);
+    --it-file-dropzone-radius: var(--it-radius);
+    --it-file-dropzone-bg: var(--it-surface);
+    --it-file-dropzone-fg: var(--it-surface-fg);
+    --it-file-dropzone-hover-border: var(--it-accent);
+    --it-file-dropzone-dragover-border: var(--it-accent);
+    --it-file-dropzone-dragover-bg: color-mix(in oklab, var(--it-accent) 8%, var(--it-surface));
+    --it-file-dropzone-invalid-border: var(--it-danger);
+    --it-file-dropzone-disabled-bg: var(--it-disabled-bg);
+    --it-file-dropzone-disabled-fg: var(--it-disabled-fg);
+    --it-file-dropzone-disabled-border: var(--it-disabled-border);
+    --it-file-dropzone-icon-size: var(--it-space-6);
+    --it-file-dropzone-icon-color: var(--it-muted);
+    --it-file-dropzone-line-gap: calc(var(--it-space-1) / 2);
+    --it-file-dropzone-title-font-size: var(--it-font-size-3);
+    --it-file-dropzone-title-font-weight: var(--it-font-weight-medium);
+    --it-file-dropzone-hint-fg: var(--it-muted);
+    --it-file-dropzone-hint-font-size: var(--it-font-size-2);
+    --it-file-dropzone-files-fg: var(--it-fg);
+    --it-file-dropzone-files-font-size: var(--it-font-size-2);
+    --it-file-dropzone-duration: var(--it-duration);
+    --it-file-dropzone-easing: var(--it-easing-standard);
+    --it-file-dropzone-focus-width: var(--it-focus-width);
+    --it-file-dropzone-focus-ring: var(--it-focus-ring);
+    --it-file-dropzone-focus-offset: var(--it-focus-offset);
+  }
+}

@@ -1,16 +1,30 @@
 /*
- * Radio: direct token consumption, low variance, no value layer.
+ * Radio contract.
+ *
+ * A native radio keeps its platform look; only its size, accent and states
+ * are driven by --it-radio-* knobs bound in style/radio.css.
  */
 @layer it.base {
   :where(.it-theme) :where(input[type='radio']) {
-    width: 1rem;
-    height: 1rem;
-    accent-color: var(--it-accent);
+    inline-size: var(--it-radio-size);
+    block-size: var(--it-radio-size);
+    margin: 0;
+    accent-color: var(--it-radio-accent);
+    cursor: pointer;
   }
-}
 
-@layer it.variants {
-  .it-radio-primary {
-    accent-color: var(--it-accent);
+  :where(.it-theme) :where(input[type='radio']):focus-visible {
+    outline: var(--it-radio-focus-width) solid var(--it-radio-focus-ring);
+    outline-offset: var(--it-radio-focus-offset);
+  }
+
+  :where(.it-theme) :where(input[type='radio']):disabled {
+    cursor: not-allowed;
+    opacity: var(--it-radio-disabled-opacity);
+  }
+
+  :where(.it-theme) :where(input[type='radio'][aria-invalid='true']),
+  :where(.it-theme) :where(input[type='radio']:user-invalid) {
+    accent-color: var(--it-radio-invalid-accent);
   }
 }

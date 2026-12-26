@@ -1,0 +1,31 @@
+/*
+ * Checkbox values: the skin of components/checkbox.css.
+ *
+ * The radius is capped at --it-checkbox-radius-max so --it-radius can round
+ * the box while keeping it distinct from the circular radio button.
+ */
+@layer it.tokens {
+  :where(.it-theme) {
+    --it-checkbox-size: var(--it-space-4);
+    --it-checkbox-border-width: var(--it-border-width);
+    --it-checkbox-border: var(--it-border);
+    --it-checkbox-bg: var(--it-surface);
+    --it-checkbox-radius-max: 0.25rem;
+    --it-checkbox-radius: min(var(--it-radius), var(--it-checkbox-radius-max));
+    --it-checkbox-checked-bg: var(--it-accent);
+    --it-checkbox-checked-fg: var(--it-accent-fg);
+    --it-checkbox-primary-bg: var(--it-accent);
+    --it-checkbox-mark-width: 0.3rem;
+    --it-checkbox-mark-height: 0.55rem;
+    --it-checkbox-mark-stroke: 0.125rem;
+    --it-checkbox-mark-offset: 0;
+    --it-checkbox-duration: var(--it-duration);
+    --it-checkbox-easing: var(--it-easing-standard);
+    --it-checkbox-focus-width: var(--it-focus-width);
+    --it-checkbox-focus-ring: var(--it-focus-ring);
+    --it-checkbox-focus-offset: var(--it-focus-offset);
+    --it-checkbox-disabled-bg: var(--it-disabled-bg);
+    --it-checkbox-disabled-fg: var(--it-disabled-fg);
+    --it-checkbox-disabled-border: var(--it-disabled-border);
+  }
+}

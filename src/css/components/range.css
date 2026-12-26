@@ -1,10 +1,83 @@
 /*
- * Range: direct token consumption, no value layer.
+ * Range contract: native range input drawn from --it-range-* knobs bound in
+ * style/range.css. The filled portion is driven by --it-range-progress, set by
+ * the wrapper from the current value.
  */
 @layer it.base {
   :where(.it-theme) :where(input[type='range'], .it-range) {
-    width: 100%;
-    accent-color: var(--it-accent);
+    -webkit-appearance: none;
+    appearance: none;
+    inline-size: 100%;
+    block-size: var(--it-range-thumb-size);
+    margin: 0;
+    background: transparent;
     cursor: pointer;
+  }
+
+  :where(.it-theme) :where(input[type='range'], .it-range)::-webkit-slider-runnable-track {
+    height: var(--it-range-track-height);
+    border-radius: var(--it-range-track-radius);
+    background-image: linear-gradient(
+      to right,
+      var(--it-range-progress-bg) var(--it-range-progress, 0%),
+      var(--it-range-track-bg) var(--it-range-progress, 0%)
+    );
+  }
+
+  :where(.it-theme) :where(input[type='range'], .it-range)::-moz-range-track {
+    height: var(--it-range-track-height);
+    border-radius: var(--it-range-track-radius);
+    background-image: linear-gradient(
+      to right,
+      var(--it-range-progress-bg) var(--it-range-progress, 0%),
+      var(--it-range-track-bg) var(--it-range-progress, 0%)
+    );
+  }
+
+  :where(.it-theme) :where(input[type='range'], .it-range)::-moz-range-progress {
+    background-color: transparent;
+  }
+
+  :where(.it-theme) :where(input[type='range'], .it-range)::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: var(--it-range-thumb-size);
+    height: var(--it-range-thumb-size);
+    margin-block-start: calc(
+      (var(--it-range-track-height) - var(--it-range-thumb-size)) / 2
+    );
+    border: 0;
+    border-radius: var(--it-range-thumb-radius);
+    background-color: var(--it-range-thumb-bg);
+    box-shadow: var(--it-range-thumb-shadow);
+    cursor: pointer;
+  }
+
+  :where(.it-theme) :where(input[type='range'], .it-range)::-moz-range-thumb {
+    width: var(--it-range-thumb-size);
+    height: var(--it-range-thumb-size);
+    border: 0;
+    border-radius: var(--it-range-thumb-radius);
+    background-color: var(--it-range-thumb-bg);
+    box-shadow: var(--it-range-thumb-shadow);
+    cursor: pointer;
+  }
+
+  :where(.it-theme) :where(input[type='range'], .it-range):focus-visible {
+    outline: var(--it-range-focus-width) solid var(--it-range-focus-ring);
+    outline-offset: var(--it-range-focus-offset);
+  }
+
+  :where(.it-theme) :where(input[type='range'], .it-range):disabled {
+    cursor: not-allowed;
+    opacity: var(--it-range-disabled-opacity);
+  }
+
+  :where(.it-theme) :where(input[type='range'], .it-range):disabled::-webkit-slider-thumb {
+    cursor: not-allowed;
+  }
+
+  :where(.it-theme) :where(input[type='range'], .it-range):disabled::-moz-range-thumb {
+    cursor: not-allowed;
   }
 }

@@ -1,0 +1,12 @@
+/*
+ * Combobox contract.
+ *
+ * The input reuses the input family classes and the popup reuses the listbox
+ * contract; this file only anchors the popup to the wrapper.
+ */
+@layer it.base {
+  :where(.it-theme) :where(.it-combobox) {
+    position: relative;
+    display: grid;
+  }
+}

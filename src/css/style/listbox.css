@@ -1,0 +1,37 @@
+/*
+ * Listbox popup values: the skin of components/listbox.css.
+ *
+ * Used by combobox and multi-select so both popups share the same surface,
+ * option active state and empty message.
+ */
+@layer it.tokens {
+  :where(.it-theme) {
+    --it-listbox-gap: var(--it-space-1);
+    --it-listbox-padding: var(--it-space-1);
+    --it-listbox-max-height: calc(var(--it-space-8) * 3);
+    --it-listbox-bg: var(--it-surface);
+    --it-listbox-fg: var(--it-surface-fg);
+    --it-listbox-border: var(--it-border);
+    --it-listbox-border-width: var(--it-border-width);
+    --it-listbox-radius: var(--it-radius);
+    --it-listbox-shadow: 0 var(--it-space-1) var(--it-space-4)
+      color-mix(in oklab, var(--it-color-black) 18%, transparent);
+    --it-listbox-z: var(--it-z-overlay);
+    --it-listbox-option-gap: calc(var(--it-space-1) / 2);
+    --it-listbox-option-padding-block: var(--it-space-2);
+    --it-listbox-option-padding-inline: var(--it-space-3);
+    --it-listbox-option-radius: var(--it-radius);
+    --it-listbox-option-font-size: var(--it-font-size-3);
+    --it-listbox-option-fg: var(--it-surface-fg);
+    --it-listbox-option-selected-bg: color-mix(in oklab, var(--it-accent) 12%, transparent);
+    --it-listbox-option-selected-font-weight: var(--it-font-weight-medium);
+    --it-listbox-option-active-bg: var(--it-accent);
+    --it-listbox-option-active-fg: var(--it-accent-fg);
+    --it-listbox-empty-padding-block: var(--it-space-2);
+    --it-listbox-empty-padding-inline: var(--it-space-3);
+    --it-listbox-empty-fg: var(--it-muted);
+    --it-listbox-empty-font-size: var(--it-font-size-2);
+    --it-listbox-duration: var(--it-duration);
+    --it-listbox-easing: var(--it-easing-standard);
+  }
+}

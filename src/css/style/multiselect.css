@@ -1,0 +1,61 @@
+/*
+ * Multi-select values: the skin of components/multiselect.css.
+ *
+ * The box reuses the input family classes; these knobs own the chips, the
+ * toggle button, the focus/disabled treatment and the option marker.
+ */
+@layer it.tokens {
+  :where(.it-theme) {
+    --it-multiselect-gap: var(--it-space-1);
+    --it-multiselect-padding-block: var(--it-space-1);
+    --it-multiselect-tag-gap: var(--it-space-1);
+    --it-multiselect-tag-padding-block: var(--it-space-1);
+    --it-multiselect-tag-padding-inline: var(--it-space-2);
+    --it-multiselect-tag-radius: var(--it-radius);
+    --it-multiselect-tag-bg: var(--it-multiselect-tag-accent-bg);
+    --it-multiselect-tag-fg: var(--it-multiselect-tag-accent-fg);
+    --it-multiselect-tag-border: var(--it-multiselect-tag-accent-border);
+    --it-multiselect-tag-accent-bg: color-mix(in oklab, var(--it-accent) 14%, transparent);
+    --it-multiselect-tag-accent-fg: var(--it-fg);
+    --it-multiselect-tag-accent-border: color-mix(in oklab, var(--it-accent) 35%, transparent);
+    --it-multiselect-tag-neutral-bg: color-mix(in oklab, var(--it-fg) 8%, transparent);
+    --it-multiselect-tag-neutral-fg: var(--it-fg);
+    --it-multiselect-tag-neutral-border: var(--it-border);
+    --it-multiselect-tag-success-bg: color-mix(in oklab, var(--it-success) 18%, transparent);
+    --it-multiselect-tag-success-fg: var(--it-fg);
+    --it-multiselect-tag-success-border: color-mix(in oklab, var(--it-success) 48%, transparent);
+    --it-multiselect-tag-warning-bg: color-mix(in oklab, var(--it-warning) 18%, transparent);
+    --it-multiselect-tag-warning-fg: var(--it-fg);
+    --it-multiselect-tag-warning-border: color-mix(in oklab, var(--it-warning) 48%, transparent);
+    --it-multiselect-tag-danger-bg: color-mix(in oklab, var(--it-danger) 18%, transparent);
+    --it-multiselect-tag-danger-fg: var(--it-fg);
+    --it-multiselect-tag-danger-border: color-mix(in oklab, var(--it-danger) 48%, transparent);
+    --it-multiselect-tag-info-bg: color-mix(in oklab, var(--it-info) 18%, transparent);
+    --it-multiselect-tag-info-fg: var(--it-fg);
+    --it-multiselect-tag-info-border: color-mix(in oklab, var(--it-info) 48%, transparent);
+    --it-multiselect-tag-font-size: var(--it-font-size-2);
+    --it-multiselect-tag-line-height: var(--it-line-height-tight);
+    --it-multiselect-placeholder-fg: var(--it-muted);
+    --it-multiselect-toggle-size: var(--it-space-5);
+    --it-multiselect-icon-size: var(--it-space-4);
+    --it-multiselect-icon-color: var(--it-muted);
+    --it-multiselect-icon-active-color: var(--it-fg);
+    --it-multiselect-remove-size: var(--it-space-4);
+    --it-multiselect-remove-hover-bg: color-mix(in oklab, currentColor 16%, transparent);
+    --it-multiselect-mark-size: var(--it-space-4);
+    --it-multiselect-mark-radius: var(--it-radius-sm);
+    --it-multiselect-mark-border: var(--it-border);
+    --it-multiselect-mark-bg: var(--it-accent);
+    --it-multiselect-option-gap: var(--it-space-2);
+    --it-multiselect-option-disabled-fg: var(--it-disabled-fg);
+    --it-multiselect-disabled-bg: var(--it-disabled-bg);
+    --it-multiselect-disabled-fg: var(--it-disabled-fg);
+    --it-multiselect-disabled-border: var(--it-disabled-border);
+    --it-multiselect-disabled-opacity: 0.5;
+    --it-multiselect-duration: var(--it-duration);
+    --it-multiselect-easing: var(--it-easing-standard);
+    --it-multiselect-focus-width: var(--it-focus-width);
+    --it-multiselect-focus-ring: var(--it-focus-ring);
+    --it-multiselect-focus-offset: var(--it-focus-offset);
+  }
+}

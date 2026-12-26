@@ -1,0 +1,24 @@
+/*
+ * Range values: the skin of components/range.css.
+ *
+ * Dimensions come from the spacing scale and colours from semantic tokens, so
+ * a rebind of --it-radius or the accent pair reaches the track and the thumb.
+ */
+@layer it.tokens {
+  :where(.it-theme) {
+    --it-range-progress: 0%;
+    --it-range-track-height: var(--it-space-2);
+    --it-range-track-radius: var(--it-radius);
+    --it-range-track-bg: var(--it-border);
+    --it-range-progress-bg: var(--it-accent);
+    --it-range-thumb-size: calc(var(--it-space-4) + var(--it-space-1));
+    --it-range-thumb-radius: var(--it-radius);
+    --it-range-thumb-bg: var(--it-accent-fg);
+    --it-range-thumb-shadow: 0 1px 2px
+      color-mix(in oklab, var(--it-color-black) 25%, transparent);
+    --it-range-focus-width: var(--it-focus-width);
+    --it-range-focus-ring: var(--it-focus-ring);
+    --it-range-focus-offset: var(--it-focus-offset);
+    --it-range-disabled-opacity: 0.5;
+  }
+}

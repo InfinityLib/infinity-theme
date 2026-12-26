@@ -1,0 +1,99 @@
+/*
+ * Switch contract: a native checkbox styled as a toggle.
+ *
+ * Structure, states and size classes only: every design value is an
+ * --it-switch-* knob bound in style/switch.css. The native input stays in the
+ * DOM for keyboard and forms, visually hidden beside its track.
+ */
+@layer it.base {
+  :where(.it-theme) :where(.it-switch) {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--it-switch-label-gap);
+    color: var(--it-fg);
+    font-size: var(--it-switch-font-size);
+    font-weight: var(--it-switch-font-weight);
+    line-height: var(--it-line-height-normal);
+    cursor: pointer;
+  }
+
+  :where(.it-theme) :where(.it-switch-control) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  :where(.it-theme) :where(.it-switch-track) {
+    position: relative;
+    flex: none;
+    inline-size: var(--it-switch-width);
+    block-size: var(--it-switch-height);
+    border-radius: var(--it-switch-radius);
+    background-color: var(--it-switch-track-bg);
+    transition: background-color var(--it-switch-duration) var(--it-switch-easing);
+  }
+
+  :where(.it-theme) :where(.it-switch-track)::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: var(--it-switch-thumb-offset);
+    inline-size: var(--it-switch-thumb-size);
+    block-size: var(--it-switch-thumb-size);
+    border-radius: var(--it-switch-thumb-radius);
+    background-color: var(--it-switch-thumb-bg);
+    box-shadow: var(--it-switch-thumb-shadow);
+    translate: 0 -50%;
+    transition: inset-inline-start var(--it-switch-duration) var(--it-switch-easing);
+  }
+}
+
+@layer it.variants {
+  .it-switch-sm {
+    --it-switch-width: var(--it-switch-sm-width);
+    --it-switch-height: var(--it-switch-sm-height);
+    --it-switch-thumb-size: var(--it-switch-sm-thumb-size);
+    --it-switch-thumb-offset: var(--it-switch-sm-thumb-offset);
+  }
+
+  .it-switch-lg {
+    --it-switch-width: var(--it-switch-lg-width);
+    --it-switch-height: var(--it-switch-lg-height);
+    --it-switch-thumb-size: var(--it-switch-lg-thumb-size);
+    --it-switch-thumb-offset: var(--it-switch-lg-thumb-offset);
+  }
+
+  .it-switch-control:checked + .it-switch-track {
+    background-color: var(--it-switch-checked-bg);
+  }
+
+  .it-switch-control:checked + .it-switch-track::before {
+    inset-inline-start: calc(
+      100% - var(--it-switch-thumb-size) - var(--it-switch-thumb-offset)
+    );
+  }
+
+  .it-switch-control:focus-visible + .it-switch-track {
+    outline: var(--it-switch-focus-width) solid var(--it-switch-focus-ring);
+    outline-offset: var(--it-switch-focus-offset);
+  }
+
+  .it-switch-control:disabled + .it-switch-track {
+    opacity: var(--it-switch-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  .it-switch:has(.it-switch-control:disabled) {
+    color: var(--it-muted);
+    cursor: not-allowed;
+  }
+}

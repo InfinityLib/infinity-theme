@@ -1,0 +1,61 @@
+/*
+ * Listbox popup contract shared by combobox and multi-select.
+ *
+ * The parent component owns the positioned wrapper; this contract draws the
+ * floating list, the options and the empty message from --it-listbox-* knobs
+ * bound in style/listbox.css.
+ */
+@layer it.base {
+  :where(.it-theme) :where(.it-listbox) {
+    position: absolute;
+    inset-block-start: calc(100% + var(--it-listbox-gap));
+    inset-inline: 0;
+    z-index: var(--it-listbox-z);
+    display: flex;
+    flex-direction: column;
+    gap: var(--it-listbox-option-gap);
+    max-block-size: var(--it-listbox-max-height);
+    margin: 0;
+    padding: var(--it-listbox-padding);
+    overflow-y: auto;
+    list-style: none;
+    border: var(--it-listbox-border-width) solid var(--it-listbox-border);
+    border-radius: var(--it-listbox-radius);
+    background-color: var(--it-listbox-bg);
+    color: var(--it-listbox-fg);
+    box-shadow: var(--it-listbox-shadow);
+  }
+
+  :where(.it-theme) :where(.it-listbox[hidden]) {
+    display: none;
+  }
+
+  :where(.it-theme) :where(.it-listbox-option) {
+    padding: var(--it-listbox-option-padding-block) var(--it-listbox-option-padding-inline);
+    border-radius: var(--it-listbox-option-radius);
+    color: var(--it-listbox-option-fg);
+    font-size: var(--it-listbox-option-font-size);
+    cursor: pointer;
+    transition:
+      background-color var(--it-listbox-duration) var(--it-listbox-easing),
+      color var(--it-listbox-duration) var(--it-listbox-easing);
+  }
+
+  :where(.it-theme) :where(.it-listbox-empty) {
+    padding: var(--it-listbox-empty-padding-block) var(--it-listbox-empty-padding-inline);
+    color: var(--it-listbox-empty-fg);
+    font-size: var(--it-listbox-empty-font-size);
+  }
+}
+
+@layer it.variants {
+  .it-listbox-option[aria-selected='true'] {
+    background-color: var(--it-listbox-option-selected-bg);
+    font-weight: var(--it-listbox-option-selected-font-weight);
+  }
+
+  .it-listbox-option-active {
+    background-color: var(--it-listbox-option-active-bg);
+    color: var(--it-listbox-option-active-fg);
+  }
+}

@@ -23,12 +23,21 @@
 @import './style/select.css';
 @import './style/progress.css';
 @import './style/meter.css';
+@import './style/switch.css';
+@import './style/checkbox.css';
+@import './style/range.css';
 @import './style/disclosure.css';
 @import './style/skeleton.css';
 @import './style/spinner.css';
 @import './style/dots.css';
 @import './style/avatar.css';
+@import './style/rating.css';
 @import './style/kbd.css';
+@import './style/listbox.css';
+@import './style/multiselect.css';
+@import './style/file-dropzone.css';
+@import './style/choice.css';
+@import './style/radio.css';
 @import './style/code.css';
 @import './style/blockquote.css';
 
@@ -37,6 +46,7 @@
 @import './components/badge.css';
 @import './components/alert.css';
 @import './components/input.css';
+@import './components/file-input.css';
 @import './components/textarea.css';
 @import './components/select.css';
 @import './components/checkbox.css';
@@ -47,8 +57,15 @@
 @import './components/spinner.css';
 @import './components/dots.css';
 @import './components/avatar.css';
+@import './components/rating.css';
 @import './components/kbd.css';
+@import './components/listbox.css';
+@import './components/combobox.css';
+@import './components/multiselect.css';
+@import './components/pin-input.css';
+@import './components/file-dropzone.css';
 @import './components/label.css';
+@import './components/switch.css';
 @import './components/fieldset.css';
 @import './components/meter.css';
 @import './components/progress.css';
