@@ -15,10 +15,13 @@
  * rebind the same knob.
  */
 @import './style/button.css';
+@import './style/link.css';
 @import './style/input.css';
 @import './style/textarea.css';
 @import './style/select.css';
 @import './style/kbd.css';
+@import './style/code.css';
+@import './style/blockquote.css';
 
 /* Contracts: one file per component, one knob namespace per family. */
 @import './components/button.css';

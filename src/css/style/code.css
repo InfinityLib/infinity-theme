@@ -1,0 +1,20 @@
+/*
+ * Inline code values: the skin of components/code.css.
+ *
+ * The typeface comes from the mono stack and the box from the surface,
+ * border and radius tokens. Padding and font size are relative to the
+ * surrounding text.
+ */
+@layer it.tokens {
+  :where(.it-theme) {
+    --it-code-font-family: var(--it-font-mono);
+    --it-code-font-size: 0.9em;
+    --it-code-padding-block: 0.1em;
+    --it-code-padding-inline: 0.35em;
+    --it-code-radius: var(--it-radius);
+    --it-code-bg: var(--it-surface);
+    --it-code-fg: var(--it-surface-fg);
+    --it-code-border-width: var(--it-border-width);
+    --it-code-border: var(--it-border);
+  }
+}
