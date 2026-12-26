@@ -1,9 +1,9 @@
 /*
  * Select contract: extends the shared text field of input.css.
  *
- * The chevron image and its sizing are knobs (see style/select.css). The
- * base-select picker internals keep direct semantic tokens: they are edge
- * surface, not brand surface.
+ * The chevron image and picker sizing are knobs (see style/select.css). The
+ * base-select picker internals follow the input family so invalid and
+ * disabled states reach the native picker too.
  */
 @layer it.base {
   :where(.it-theme) :where(select, .it-select) {
@@ -35,38 +35,38 @@
 
     :where(.it-theme) :where(select, .it-select)::picker(select) {
       appearance: base-select;
-      max-height: 18rem;
+      max-height: var(--it-select-list-max-height);
       overflow: auto;
-      border: var(--it-input-border-width) solid var(--it-border);
+      border: var(--it-input-border-width) solid var(--it-input-border);
       border-radius: var(--it-input-radius);
-      background: var(--it-bg);
-      color: var(--it-fg);
-      padding: var(--it-space-1);
+      background: var(--it-input-bg);
+      color: var(--it-input-fg);
+      padding: var(--it-select-picker-padding);
     }
 
     :where(.it-theme) :where(select, .it-select) option {
-      border-radius: var(--it-radius);
+      border-radius: var(--it-select-option-radius);
       background: transparent;
-      color: var(--it-fg);
-      padding: var(--it-space-2) var(--it-space-3);
+      color: var(--it-input-fg);
+      padding: var(--it-select-option-padding);
     }
 
     :where(.it-theme) :where(select, .it-select) option:hover,
     :where(.it-theme) :where(select, .it-select) option:focus {
-      background: var(--it-surface);
-      color: var(--it-fg);
+      background: var(--it-select-option-hover-bg);
+      color: var(--it-input-fg);
     }
 
     :where(.it-theme) :where(select, .it-select) option:checked {
-      background: var(--it-accent);
-      color: var(--it-accent-fg);
-      font-weight: var(--it-font-weight-semibold);
+      background: var(--it-select-option-checked-bg);
+      color: var(--it-select-option-checked-fg);
+      font-weight: var(--it-select-option-checked-font-weight);
     }
 
     :where(.it-theme) :where(select, .it-select) option::checkmark {
-      content: '✓';
+      content: var(--it-select-checkmark);
       margin-inline-start: auto;
-      color: var(--it-accent-fg);
+      color: var(--it-select-option-checked-fg);
     }
   }
 }
